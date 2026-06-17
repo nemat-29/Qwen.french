@@ -1,0 +1,2795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Français — A1 to B2 in 60 Days</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f5f5f5;
+    --surface:#ffffff;
+    --ink:#1a1a2e;
+    --ink-soft:#4a4a5e;
+    --muted:#8a8a9a;
+    --line:#e5e7eb;
+    --blue:#2563eb;
+    --blue-soft:#dbeafe;
+    --green:#16a34a;
+    --green-soft:#dcfce7;
+    --red:#dc2626;
+    --red-soft:#fee2e2;
+    --amber:#d97706;
+    --amber-soft:#fef3c7;
+    --radius:10px;
+    --shadow:0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:1rem}
+  a{color:var(--blue);text-decoration:none}
+
+  /* Layout */
+  .app{display:flex;min-height:100vh}
+  .sidebar{
+    width:240px;
+    background:var(--surface);
+    border-right:1px solid var(--line);
+    padding:20px 14px;
+    position:sticky;top:0;
+    height:100vh;
+    overflow-y:auto;
+    flex-shrink:0;
+  }
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    padding:6px 8px 18px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:14px;
+  }
+  .brand-logo{
+    width:36px;height:36px;border-radius:9px;
+    background:var(--blue);color:white;
+    display:grid;place-items:center;font-weight:700;font-size:18px;
+  }
+  .brand-title{font-weight:700;font-size:15px;line-height:1.2}
+  .brand-sub{font-size:11px;color:var(--muted)}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav button{
+    display:flex;align-items:center;gap:10px;
+    padding:10px 12px;border-radius:8px;
+    font-size:14px;font-weight:500;color:var(--ink-soft);
+    text-align:left;width:100%;
+    transition:background .15s,color .15s;
+  }
+  .nav button:hover{background:var(--bg);color:var(--ink)}
+  .nav button.active{background:var(--blue-soft);color:var(--blue);font-weight:600}
+  .nav .ico{font-size:16px;width:20px;text-align:center}
+  .sidebar-foot{
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--muted);line-height:1.5;
+  }
+  .reset-btn{
+    margin-top:10px;font-size:12px;color:var(--red);
+    padding:6px 10px;border:1px solid var(--red-soft);border-radius:6px;
+    background:white;
+  }
+  .reset-btn:hover{background:var(--red-soft)}
+
+  .main{flex:1;min-width:0;padding:28px 36px 80px;max-width:1100px}
+  .topbar{display:none;margin-bottom:14px}
+  .menu-btn{
+    padding:8px 12px;border:1px solid var(--line);border-radius:8px;
+    background:white;font-size:14px;
+  }
+
+  .section{display:none}
+  .section.active{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  h1{font-size:26px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+  h2{font-size:20px;margin:22px 0 10px;font-weight:700}
+  h3{font-size:16px;margin:14px 0 8px;font-weight:600}
+  .lead{color:var(--ink-soft);margin:0 0 22px;font-size:15px}
+
+  .card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 20px;
+    margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .card h3{margin-top:0}
+  .grid{display:grid;gap:14px}
+  .grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .grid-4{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;
+    background:var(--blue);color:white;
+    transition:transform .05s,background .15s;
+  }
+  .btn:hover{background:#1d4ed8}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+  .btn.ghost:hover{background:var(--blue-soft)}
+  .btn.sm{padding:6px 12px;font-size:13px}
+  .btn.green{background:var(--green)}
+  .btn.green:hover{background:#15803d}
+  .btn.red{background:var(--red)}
+  .btn.red:hover{background:#b91c1c}
+  .btn.neutral{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+  .btn.neutral:hover{background:#ebebeb}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+
+  .chip{
+    display:inline-block;padding:3px 10px;border-radius:999px;
+    font-size:12px;font-weight:600;
+  }
+  .chip.a1{background:#dbeafe;color:#1e40af}
+  .chip.a2{background:#dcfce7;color:#166534}
+  .chip.b1{background:#fef3c7;color:#92400e}
+  .chip.b2{background:#fee2e2;color:#991b1b}
+  .chip.blue{background:var(--blue-soft);color:var(--blue)}
+  .chip.gray{background:var(--bg);color:var(--ink-soft);border:1px solid var(--line)}
+
+  .progress{
+    height:8px;background:var(--bg);border-radius:999px;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .progress > div{
+    height:100%;background:var(--blue);transition:width .4s ease;
+  }
+
+  /* Daily plan */
+  .day-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px;
+    display:flex;gap:14px;align-items:flex-start;
+    transition:border-color .15s;
+  }
+  .day-card:hover{border-color:var(--blue)}
+  .day-card.done{background:#f0fdf4;border-color:#86efac}
+  .day-num{
+    min-width:44px;height:44px;border-radius:10px;
+    background:var(--blue-soft);color:var(--blue);
+    display:grid;place-items:center;font-weight:700;font-size:15px;
+    flex-shrink:0;
+  }
+  .day-card.done .day-num{background:var(--green-soft);color:var(--green)}
+  .day-body{flex:1;min-width:0}
+  .day-title{font-weight:600;font-size:15px;margin:0 0 4px}
+  .day-meta{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .day-tasks{font-size:13.5px;color:var(--ink-soft);margin:6px 0 0}
+  .day-tasks li{margin:2px 0}
+
+  /* Stories */
+  .story-list{display:flex;flex-direction:column;gap:10px}
+  .story-item{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 16px;
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    cursor:pointer;transition:border-color .15s;
+  }
+  .story-item:hover{border-color:var(--blue)}
+  .story-title{font-weight:600;font-size:15px;margin:0 0 2px}
+  .story-sub{font-size:13px;color:var(--muted)}
+  .story-reader{display:none}
+  .story-reader.open{display:block}
+  .story-text{
+    font-size:17px;line-height:1.9;
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 24px;
+  }
+  .story-text .w{
+    cursor:pointer;border-radius:3px;padding:0 1px;
+    transition:background .1s;
+  }
+  .story-text .w:hover{background:var(--blue-soft)}
+  .story-text .w.known{color:var(--muted)}
+  .lookup{
+    position:fixed;z-index:50;background:var(--ink);color:white;
+    padding:8px 12px;border-radius:8px;font-size:13px;
+    max-width:260px;box-shadow:0 8px 24px rgba(0,0,0,.2);
+    pointer-events:none;opacity:0;transition:opacity .15s;
+  }
+  .lookup.show{opacity:1}
+  .lookup b{color:#93c5fd}
+  .questions{margin-top:16px}
+  .q{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px 16px;margin-bottom:10px;
+  }
+  .q-text{font-weight:500;margin-bottom:8px}
+  .q-opt{
+    display:block;width:100%;text-align:left;
+    padding:9px 12px;margin:4px 0;border-radius:7px;
+    background:var(--bg);border:1px solid transparent;
+    font-size:14px;
+  }
+  .q-opt:hover{border-color:var(--blue)}
+  .q-opt.correct{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .q-opt.wrong{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+
+  /* Verbs */
+  .verb-picker{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .verb-pill{
+    padding:6px 12px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);
+    font-size:13px;font-weight:500;
+  }
+  .verb-pill.active{background:var(--blue);color:white;border-color:var(--blue)}
+  .conj-table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .conj-table th,.conj-table td{
+    padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);
+  }
+  .conj-table th{
+    background:var(--bg);font-weight:600;font-size:12px;
+    text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);
+  }
+  .conj-table tr:last-child td{border-bottom:none}
+  .conj-table .pron{color:var(--muted);font-weight:500;width:90px}
+  .conj-table .form{font-weight:600}
+  .tense-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .tense-tab{
+    padding:6px 12px;border-radius:7px;font-size:13px;font-weight:500;
+    background:var(--bg);color:var(--ink-soft);border:1px solid var(--line);
+  }
+  .tense-tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+
+  /* Vocab */
+  .flashcard{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:36px 24px;text-align:center;
+    min-height:240px;display:flex;flex-direction:column;justify-content:center;
+    box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .2s;
+    user-select:none;
+  }
+  .flashcard:hover{transform:translateY(-2px)}
+  .flashcard .fr{font-size:32px;font-weight:700;margin-bottom:8px}
+  .flashcard .phon{font-size:14px;color:var(--muted);margin-bottom:14px;font-style:italic}
+  .flashcard .en{font-size:20px;color:var(--ink-soft);margin-bottom:10px}
+  .flashcard .ex{font-size:14px;color:var(--ink-soft);font-style:italic;max-width:420px;margin:0 auto}
+  .flashcard .ex-en{font-size:13px;color:var(--muted);margin-top:4px}
+  .flashcard .hint{font-size:12px;color:var(--muted);margin-top:18px}
+  .flash-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+  .deck-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .deck-stat{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:8px;padding:10px 14px;font-size:13px;
+  }
+  .deck-stat b{display:block;font-size:20px;color:var(--blue);font-weight:700}
+
+  /* Grammar */
+  .grammar-topic{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 20px;margin-bottom:12px;
+    cursor:pointer;transition:border-color .15s;
+  }
+  .grammar-topic:hover{border-color:var(--blue)}
+  .grammar-topic.open{border-color:var(--blue);background:#fafbff}
+  .gt-head{display:flex;justify-content:space-between;align-items:center}
+  .gt-title{font-weight:600;font-size:15px}
+  .gt-level{font-size:12px;color:var(--muted)}
+  .gt-body{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .grammar-topic.open .gt-body{display:block}
+  .gt-body p{margin:8px 0}
+  .gt-body .ex{
+    background:var(--bg);border-left:3px solid var(--blue);
+    padding:8px 12px;border-radius:0 6px 6px 0;margin:8px 0;
+    font-size:14.5px;
+  }
+  .gt-body .ex .tr{color:var(--muted);font-style:italic;display:block;font-size:13px;margin-top:2px}
+  .gt-body table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+  .gt-body th,.gt-body td{padding:7px 10px;border:1px solid var(--line);text-align:left}
+  .gt-body th{background:var(--bg);font-weight:600}
+
+  /* Progress */
+  .stat-big{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:18px 20px;
+  }
+  .stat-big .label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+  .stat-big .val{font-size:28px;font-weight:700;color:var(--blue);margin-top:4px}
+  .stat-big .sub{font-size:13px;color:var(--ink-soft);margin-top:2px}
+  .streak{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;border-radius:var(--radius);padding:20px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .streak .num{font-size:44px;font-weight:700;line-height:1}
+  .streak .txt{font-size:14px;opacity:.9}
+
+  /* Inputs */
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:9px 12px;border:1px solid var(--line);
+    border-radius:8px;background:white;color:var(--ink);
+    transition:border-color .15s;
+  }
+  input:focus,select:focus,textarea:focus{
+    outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft);
+  }
+  .filter-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+  .filter-row label{font-size:13px;color:var(--ink-soft);font-weight:500}
+
+  .toast{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+    background:var(--ink);color:white;padding:10px 18px;border-radius:8px;
+    font-size:14px;z-index:100;transition:transform .25s;
+    box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast.green{background:var(--green)}
+  .toast.red{background:var(--red)}
+
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+  .tab{
+    padding:10px 14px;font-size:14px;font-weight:500;color:var(--ink-soft);
+    border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  .tab.active{color:var(--blue);border-color:var(--blue)}
+
+  .empty{
+    text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;
+  }
+
+  /* Mobile */
+  @media (max-width: 820px){
+    .sidebar{
+      position:fixed;left:-260px;top:0;z-index:40;
+      transition:left .25s;width:240px;box-shadow:4px 0 20px rgba(0,0,0,.1);
+    }
+    .sidebar.open{left:0}
+    .topbar{display:flex;justify-content:space-between;align-items:center}
+    .main{padding:18px 16px 60px}
+    h1{font-size:22px}
+    .flashcard .fr{font-size:26px}
+    .story-text{padding:16px;font-size:16px}
+  }
+  .overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:30;
+  }
+  .overlay.show{display:block}
+
+  /* Utility */
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .between{justify-content:space-between}
+  .mt{margin-top:14px}
+  .mb{margin-bottom:14px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .right{margin-left:auto}
+  .center{text-align:center}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+<div class="lookup" id="lookup"></div>
+<div class="toast" id="toast"></div>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">F</div>
+      <div>
+        <div class="brand-title">Français</div>
+        <div class="brand-sub">A1 → B2 · 60 days</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-section="daily" class="active"><span class="ico">📅</span>Daily Plan</button>
+      <button data-section="stories"><span class="ico">📖</span>Stories &amp; Reading</button>
+      <button data-section="verbs"><span class="ico">🔤</span>Verb Conjugation</button>
+      <button data-section="vocab"><span class="ico">🧠</span>Vocabulary</button>
+      <button data-section="grammar"><span class="ico">💬</span>Grammar &amp; Phrases</button>
+      <button data-section="progress"><span class="ico">📊</span>Progress</button>
+    </nav>
+    <div class="sidebar-foot">
+      Study ~4h/day for 60 days.<br>
+      Progress is saved on this device.
+      <button class="reset-btn" id="resetBtn">Reset all progress</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="menu-btn" id="menuBtn">☰ Menu</button>
+      <div class="small muted" id="todayLabel"></div>
+    </div>
+
+    <!-- DAILY PLAN -->
+    <section class="section active" id="sec-daily">
+      <h1>📅 Daily Plan</h1>
+      <p class="lead">A structured 60-day curriculum. Each day is ~4 hours: reading, vocab, grammar, and practice. Check off days as you finish them.</p>
+
+      <div class="card">
+        <div class="row between">
+          <div>
+            <div class="small muted">Overall progress</div>
+            <div style="font-size:18px;font-weight:700" id="planProgressLabel">0 / 60 days</div>
+          </div>
+          <div style="min-width:200px">
+            <div class="progress"><div id="planProgressBar" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <label>Week:</label>
+        <select id="weekFilter" style="max-width:180px">
+          <option value="all">All weeks</option>
+        </select>
+        <label style="margin-left:10px">Level:</label>
+        <select id="levelFilter" style="max-width:120px">
+          <option value="all">All</option>
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+        </select>
+        <label style="margin-left:10px;display:flex;align-items:center;gap:6px">
+          <input type="checkbox" id="hideDone"> Hide completed
+        </label>
+      </div>
+
+      <div id="dayList" class="grid" style="gap:10px"></div>
+    </section>
+
+    <!-- STORIES -->
+    <section class="section" id="sec-stories">
+      <h1>📖 Stories &amp; Reading</h1>
+      <p class="lead">Read graded stories. <b>Click any word</b> to see its translation. Answer comprehension questions to lock in understanding.</p>
+
+      <div id="storyListView">
+        <div class="filter-row">
+          <label>Level:</label>
+          <select id="storyLevelFilter" style="max-width:120px">
+            <option value="all">All levels</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+          </select>
+        </div>
+        <div id="storyList" class="story-list"></div>
+      </div>
+
+      <div id="storyReaderView" class="story-reader">
+        <div class="row mb">
+          <button class="btn ghost sm" id="backToStories">← Back to list</button>
+          <div id="storyHeader" style="flex:1"></div>
+        </div>
+        <div class="story-text" id="storyText"></div>
+        <div class="questions" id="storyQuestions"></div>
+        <div class="row mt">
+          <button class="btn green" id="markStoryRead">✓ Mark as read</button>
+          <button class="btn neutral" id="resetStory">Reset this story</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERBS -->
+    <section class="section" id="sec-verbs">
+      <h1>🔤 Verb Conjugation</h1>
+      <p class="lead">Master the most important French verbs. Study the tables, then drill yourself in quiz mode.</p>
+
+      <div class="tabs">
+        <button class="tab active" data-vtab="tables">Tables</button>
+        <button class="tab" data-vtab="drill">Drill</button>
+      </div>
+
+      <div id="vtab-tables">
+        <div class="verb-picker" id="verbPicker"></div>
+        <div class="card">
+          <div class="row between mb">
+            <div>
+              <div style="font-size:22px;font-weight:700" id="verbTitle">être</div>
+              <div class="small muted" id="verbMeaning">to be</div>
+            </div>
+            <div class="row">
+              <span class="chip blue" id="verbGroup">irrégulier</span>
+            </div>
+          </div>
+          <div class="tense-tabs" id="tenseTabs"></div>
+          <div id="conjTableWrap"></div>
+        </div>
+      </div>
+
+      <div id="vtab-drill" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0">Conjugation drill</h3>
+          <p class="small muted">Type the correct conjugation. Press Enter to check.</p>
+          <div id="drillPrompt" style="font-size:20px;font-weight:600;margin:16px 0"></div>
+          <div class="row">
+            <input type="text" id="drillInput" placeholder="Your answer…" autocomplete="off" autocapitalize="off" spellcheck="false" style="max-width:320px">
+            <button class="btn" id="drillCheck">Check</button>
+            <button class="btn neutral" id="drillSkip">Skip</button>
+          </div>
+          <div id="drillFeedback" style="margin-top:14px;min-height:24px"></div>
+          <div class="row mt">
+            <div class="small muted">Score: <b id="drillScore">0</b> / <b id="drillTotal">0</b></div>
+            <button class="btn ghost sm right" id="drillReset">Reset score</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCAB -->
+    <section class="section" id="sec-vocab">
+      <h1>🧠 Vocabulary</h1>
+      <p class="lead">Flashcards with spaced repetition. Click the card to flip. Mark whether you know it — we'll show harder cards more often.</p>
+
+      <div class="deck-stats" id="deckStats"></div>
+
+      <div class="filter-row">
+        <label>Theme:</label>
+        <select id="themeFilter" style="max-width:200px"></select>
+        <label style="margin-left:10px">Level:</label>
+        <select id="vocabLevelFilter" style="max-width:120px">
+          <option value="all">All</option>
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+        </select>
+        <label style="margin-left:10px;display:flex;align-items:center;gap:6px">
+          <input type="checkbox" id="onlyHard"> Hard cards only
+        </label>
+        <button class="btn ghost sm right" id="shuffleDeck">🔀 Shuffle</button>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="fr" id="cardFr">—</div>
+        <div class="phon" id="cardPhon"></div>
+        <div class="en hidden" id="cardEn"></div>
+        <div class="ex hidden" id="cardEx"></div>
+        <div class="ex-en hidden" id="cardExEn"></div>
+        <div class="hint" id="cardHint">Click to reveal</div>
+      </div>
+      <div class="flash-actions" id="flashActions" style="display:none">
+        <button class="btn red" data-grade="1">😓 Didn't know</button>
+        <button class="btn neutral" data-grade="3">🤔 Hard</button>
+        <button class="btn green" data-grade="5">😎 Easy</button>
+      </div>
+      <div class="row mt">
+        <button class="btn ghost sm" id="prevCard">← Previous</button>
+        <button class="btn ghost sm" id="nextCard">Next →</button>
+        <div class="small muted right" id="cardCounter">0 / 0</div>
+      </div>
+    </section>
+
+    <!-- GRAMMAR -->
+    <section class="section" id="sec-grammar">
+      <h1>💬 Grammar &amp; Phrases</h1>
+      <p class="lead">Clear explanations with examples. Click a topic to expand. Work through them in order for best results.</p>
+
+      <div class="filter-row">
+        <label>Level:</label>
+        <select id="grammarLevelFilter" style="max-width:120px">
+          <option value="all">All</option>
+          <option value="A1">A1</option>
+          <option value="A2">A2</option>
+          <option value="B1">B1</option>
+          <option value="B2">B2</option>
+        </select>
+      </div>
+
+      <div id="grammarList"></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="section" id="sec-progress">
+      <h1>📊 Progress</h1>
+      <p class="lead">Your learning stats. Everything is saved locally on this device.</p>
+
+      <div class="grid grid-4 mb">
+        <div class="streak" style="grid-column:span 2">
+          <div class="num" id="streakNum">0</div>
+          <div>
+            <div style="font-weight:600;font-size:16px">Day streak</div>
+            <div class="txt" id="streakTxt">Start studying to begin your streak!</div>
+          </div>
+        </div>
+        <div class="stat-big">
+          <div class="label">Days completed</div>
+          <div class="val" id="pDays">0</div>
+          <div class="sub">of 60</div>
+        </div>
+        <div class="stat-big">
+          <div class="label">Stories read</div>
+          <div class="val" id="pStories">0</div>
+          <div class="sub" id="pStoriesSub">of <span id="pStoriesTotal">0</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-3 mb">
+        <div class="stat-big">
+          <div class="label">Words learned</div>
+          <div class="val" id="pWords">0</div>
+          <div class="sub" id="pWordsSub">of <span id="pWordsTotal">0</span></div>
+          <div class="progress mt"><div id="pWordsBar" style="width:0%"></div></div>
+        </div>
+        <div class="stat-big">
+          <div class="label">Verbs studied</div>
+          <div class="val" id="pVerbs">0</div>
+          <div class="sub">conjugations reviewed</div>
+        </div>
+        <div class="stat-big">
+          <div class="label">Drill accuracy</div>
+          <div class="val" id="pAccuracy">—</div>
+          <div class="sub" id="pAccuracySub">no attempts yet</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Estimated level</h3>
+        <div class="row" style="gap:20px;align-items:center;flex-wrap:wrap">
+          <div style="font-size:48px;font-weight:700;color:var(--blue);line-height:1" id="estLevel">A1</div>
+          <div style="flex:1;min-width:200px">
+            <div class="small muted mb">Based on days completed, words learned, and stories read.</div>
+            <div class="progress"><div id="levelBar" style="width:0%"></div></div>
+            <div class="small muted mt" id="levelSub">Keep going — every day counts.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0">Last 14 days</h3>
+        <div id="heatmap" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+        <div class="small muted mt">Each square = a day you studied. Darker = more activity.</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   DATA — French learning content
+   ============================================================ */
+
+/* ---------- VERBS ---------- */
+// Each verb: infinitive, meaning, group, conjugations by tense
+// Tenses: present, passe_compose, imparfait, futur, conditionnel, subjonctif
+const PRONS = ['je','tu','il/elle','nous','vous','ils/elles'];
+const PRONS_DISPLAY = ['je','tu','il/elle','nous','vous','ils/elles'];
+
+const VERBS = {
+  être: {
+    meaning:'to be', group:'irrégulier',
+    present:['suis','es','est','sommes','êtes','sont'],
+    passe_compose:['ai été','as été','a été','avons été','avez été','ont été'],
+    imparfait:['étais','étais','était','étions','étiez','étaient'],
+    futur:['serai','seras','sera','serons','serez','seront'],
+    conditionnel:['serais','serais','serait','serions','seriez','seraient'],
+    subjonctif:['sois','sois','soit','soyons','soyez','soient']
+  },
+  avoir: {
+    meaning:'to have', group:'irrégulier',
+    present:['ai','as','a','avons','avez','ont'],
+    passe_compose:['ai eu','as eu','a eu','avons eu','avez eu','ont eu'],
+    imparfait:['avais','avais','avait','avions','aviez','avaient'],
+    futur:['aurai','auras','aura','aurons','aurez','auront'],
+    conditionnel:['aurais','aurais','aurait','aurions','auriez','auraient'],
+    subjonctif:['aie','aies','ait','ayons','ayez','aient']
+  },
+  aller: {
+    meaning:'to go', group:'irrégulier',
+    present:['vais','vas','va','allons','allez','vont'],
+    passe_compose:['suis allé(e)','es allé(e)','est allé(e)','sommes allé(e)s','êtes allé(e)s','sont allé(e)s'],
+    imparfait:['allais','allais','allait','allions','alliez','allaient'],
+    futur:['irai','iras','ira','irons','irez','iront'],
+    conditionnel:['irais','irais','irait','irions','iriez','iraient'],
+    subjonctif:['aille','ailles','aille','allions','alliez','aillent']
+  },
+  faire: {
+    meaning:'to do / to make', group:'irrégulier',
+    present:['fais','fais','fait','faisons','faites','font'],
+    passe_compose:['ai fait','as fait','a fait','avons fait','avez fait','ont fait'],
+    imparfait:['faisais','faisais','faisait','faisions','faisiez','faisaient'],
+    futur:['ferai','feras','fera','ferons','ferez','feront'],
+    conditionnel:['ferais','ferais','ferait','ferions','feriez','feraient'],
+    subjonctif:['fasse','fasses','fasse','fassions','fassiez','fassent']
+  },
+  venir: {
+    meaning:'to come', group:'irrégulier',
+    present:['viens','viens','vient','venons','venez','viennent'],
+    passe_compose:['suis venu(e)','es venu(e)','est venu(e)','sommes venu(e)s','êtes venu(e)s','sont venu(e)s'],
+    imparfait:['venais','venais','venait','venions','veniez','venaient'],
+    futur:['viendrai','viendras','viendra','viendrons','viendrez','viendront'],
+    conditionnel:['viendrais','viendrais','viendrait','viendrions','viendriez','viendraient'],
+    subjonctif:['vienne','viennes','vienne','venions','veniez','viennent']
+  },
+  voir: {
+    meaning:'to see', group:'irrégulier',
+    present:['vois','vois','voit','voyons','voyez','voient'],
+    passe_compose:['ai vu','as vu','a vu','avons vu','avez vu','ont vu'],
+    imparfait:['voyais','voyais','voyait','voyions','voyiez','voyaient'],
+    futur:['verrai','verras','verra','verrons','verrez','verront'],
+    conditionnel:['verrais','verrais','verrait','verrions','verriez','verraient'],
+    subjonctif:['voie','voies','voie','voyions','voyiez','voient']
+  },
+  pouvoir: {
+    meaning:'to be able to / can', group:'irrégulier',
+    present:['peux','peux','peut','pouvons','pouvez','peuvent'],
+    passe_compose:['ai pu','as pu','a pu','avons pu','avez pu','ont pu'],
+    imparfait:['pouvais','pouvais','pouvait','pouvions','pouviez','pouvaient'],
+    futur:['pourrai','pourras','pourra','pourrons','pourrez','pourront'],
+    conditionnel:['pourrais','pourrais','pourrait','pourrions','pourriez','pourraient'],
+    subjonctif:['puisse','puisses','puisse','puissions','puissiez','puissent']
+  },
+  vouloir: {
+    meaning:'to want', group:'irrégulier',
+    present:['veux','veux','veut','voulons','voulez','veulent'],
+    passe_compose:['ai voulu','as voulu','a voulu','avons voulu','avez voulu','ont voulu'],
+    imparfait:['voulais','voulais','voulait','voulions','vouliez','voulaient'],
+    futur:['voudrai','voudras','voudra','voudrons','voudrez','voudront'],
+    conditionnel:['voudrais','voudrais','voudrait','voudrions','voudriez','voudraient'],
+    subjonctif:['veuille','veuilles','veuille','voulions','vouliez','veuillent']
+  },
+  devoir: {
+    meaning:'to have to / must', group:'irrégulier',
+    present:['dois','dois','doit','devons','devez','doivent'],
+    passe_compose:['ai dû','as dû','a dû','avons dû','avez dû','ont dû'],
+    imparfait:['devais','devais','devait','devions','deviez','devaient'],
+    futur:['devrai','devras','devra','devrons','devrez','devront'],
+    conditionnel:['devrais','devrais','devrait','devrions','devriez','devraient'],
+    subjonctif:['doive','doives','doive','devions','deviez','doivent']
+  },
+  savoir: {
+    meaning:'to know', group:'irrégulier',
+    present:['sais','sais','sait','savons','savez','savent'],
+    passe_compose:['ai su','as su','a su','avons su','avez su','ont su'],
+    imparfait:['savais','savais','savait','savions','saviez','savaient'],
+    futur:['saurai','sauras','saura','saurons','saurez','sauront'],
+    conditionnel:['saurais','saurais','saurait','saurions','sauriez','sauraient'],
+    subjonctif:['sache','saches','sache','sachions','sachiez','sachent']
+  },
+  dire: {
+    meaning:'to say / to tell', group:'irrégulier',
+    present:['dis','dis','dit','disons','dites','disent'],
+    passe_compose:['ai dit','as dit','a dit','avons dit','avez dit','ont dit'],
+    imparfait:['disais','disais','disait','disions','disiez','disaient'],
+    futur:['dirai','diras','dira','dirons','direz','diront'],
+    conditionnel:['dirais','dirais','dirait','dirions','diriez','diraient'],
+    subjonctif:['dise','dises','dise','disions','disiez','disent']
+  },
+  prendre: {
+    meaning:'to take', group:'irrégulier',
+    present:['prends','prends','prend','prenons','prenez','prennent'],
+    passe_compose:['ai pris','as pris','a pris','avons pris','avez pris','ont pris'],
+    imparfait:['prenais','prenais','prenait','prenions','preniez','prenaient'],
+    futur:['prendrai','prendras','prendra','prendrons','prendrez','prendront'],
+    conditionnel:['prendrais','prendrais','prendrait','prendrions','prendriez','prendraient'],
+    subjonctif:['prenne','prennes','prenne','prenions','preniez','prennent']
+  },
+  mettre: {
+    meaning:'to put / to wear', group:'irrégulier',
+    present:['mets','mets','met','mettons','mettez','mettent'],
+    passe_compose:['ai mis','as mis','a mis','avons mis','avez mis','ont mis'],
+    imparfait:['mettais','mettais','mettait','mettions','mettiez','mettaient'],
+    futur:['mettrai','mettras','mettra','mettrons','mettrez','mettront'],
+    conditionnel:['mettrais','mettrais','mettrait','mettrions','mettriez','mettraient'],
+    subjonctif:['mette','mettes','mette','mettions','mettiez','mettent']
+  },
+  partir: {
+    meaning:'to leave', group:'irrégulier',
+    present:['pars','pars','part','partons','partez','partent'],
+    passe_compose:['suis parti(e)','es parti(e)','est parti(e)','sommes parti(e)s','êtes parti(e)s','sont parti(e)s'],
+    imparfait:['partais','partais','partait','partions','partiez','partaient'],
+    futur:['partirai','partiras','partira','partirons','partirez','partiront'],
+    conditionnel:['partirais','partirais','partirait','partirions','partiriez','partiraient'],
+    subjonctif:['parte','partes','parte','partions','partiez','partent']
+  },
+  sortir: {
+    meaning:'to go out', group:'irrégulier',
+    present:['sors','sors','sort','sortons','sortez','sortent'],
+    passe_compose:['suis sorti(e)','es sorti(e)','est sorti(e)','sommes sorti(e)s','êtes sorti(e)s','sont sorti(e)s'],
+    imparfait:['sortais','sortais','sortait','sortions','sortiez','sortaient'],
+    futur:['sortirai','sortiras','sortira','sortirons','sortirez','sortiront'],
+    conditionnel:['sortirais','sortirais','sortirait','sortirions','sortiriez','sortiraient'],
+    subjonctif:['sorte','sortes','sorte','sortions','sortiez','sortent']
+  },
+  parler: {
+    meaning:'to speak', group:'-er',
+    present:['parle','parles','parle','parlons','parlez','parlent'],
+    passe_compose:['ai parlé','as parlé','a parlé','avons parlé','avez parlé','ont parlé'],
+    imparfait:['parlais','parlais','parlait','parlions','parliez','parlaient'],
+    futur:['parlerai','parleras','parlera','parlerons','parlerez','parleront'],
+    conditionnel:['parlerais','parlerais','parlerait','parlerions','parleriez','parleraient'],
+    subjonctif:['parle','parles','parle','parlions','parliez','parlent']
+  },
+  manger: {
+    meaning:'to eat', group:'-er',
+    present:['mange','manges','mange','mangeons','mangez','mangent'],
+    passe_compose:['ai mangé','as mangé','a mangé','avons mangé','avez mangé','ont mangé'],
+    imparfait:['mangeais','mangeais','mangeait','mangions','mangiez','mangeaient'],
+    futur:['mangerai','mangeras','mangera','mangerons','mangerez','mangeront'],
+    conditionnel:['mangerais','mangerais','mangerait','mangerions','mangeriez','mangeraient'],
+    subjonctif:['mange','manges','mange','mangions','mangiez','mangent']
+  },
+  travailler: {
+    meaning:'to work', group:'-er',
+    present:['travaille','travailles','travaille','travaillons','travaillez','travaillent'],
+    passe_compose:['ai travaillé','as travaillé','a travaillé','avons travaillé','avez travaillé','ont travaillé'],
+    imparfait:['travaillais','travaillais','travaillait','travaillions','travailliez','travaillaient'],
+    futur:['travaillerai','travailleras','travaillera','travaillerons','travaillerez','travailleront'],
+    conditionnel:['travaillerais','travaillerais','travaillerait','travaillerions','travailleriez','travailleraient'],
+    subjonctif:['travaille','travailles','travaille','travaillions','travailliez','travaillent']
+  },
+  aimer: {
+    meaning:'to like / to love', group:'-er',
+    present:['aime','aimes','aime','aimons','aimez','aiment'],
+    passe_compose:['ai aimé','as aimé','a aimé','avons aimé','avez aimé','ont aimé'],
+    imparfait:['aimais','aimais','aimait','aimions','aimiez','aimaient'],
+    futur:['aimerai','aimeras','aimera','aimerons','aimerez','aimeront'],
+    conditionnel:['aimerais','aimerais','aimerait','aimerions','aimeriez','aimeraient'],
+    subjonctif:['aime','aimes','aime','aimions','aimiez','aiment']
+  },
+  habiter: {
+    meaning:'to live (in a place)', group:'-er',
+    present:['habite','habites','habite','habitons','habitez','habitent'],
+    passe_compose:['ai habité','as habité','a habité','avons habité','avez habité','ont habité'],
+    imparfait:['habitais','habitais','habitait','habitions','habitiez','habitaient'],
+    futur:['habiterai','habiteras','habitera','habiterons','habiterez','habiteront'],
+    conditionnel:['habiterais','habiterais','habiterait','habiterions','habiteriez','habiteraient'],
+    subjonctif:['habite','habites','habite','habitions','habitiez','habitent']
+  },
+  finir: {
+    meaning:'to finish', group:'-ir',
+    present:['finis','finis','finit','finissons','finissez','finissent'],
+    passe_compose:['ai fini','as fini','a fini','avons fini','avez fini','ont fini'],
+    imparfait:['finissais','finissais','finissait','finissions','finissiez','finissaient'],
+    futur:['finirai','finiras','finira','finirons','finirez','finiront'],
+    conditionnel:['finirais','finirais','finirait','finirions','finiriez','finiraient'],
+    subjonctif:['finisse','finisses','finisse','finissions','finissiez','finissent']
+  },
+  choisir: {
+    meaning:'to choose', group:'-ir',
+    present:['choisis','choisis','choisit','choisissons','choisissez','choisissent'],
+    passe_compose:['ai choisi','as choisi','a choisi','avons choisi','avez choisi','ont choisi'],
+    imparfait:['choisissais','choisissais','choisissait','choisissions','choisissiez','choisissaient'],
+    futur:['choisirai','choisiras','choisira','choisirons','choisirez','choisiront'],
+    conditionnel:['choisirais','choisirais','choisirait','choisirions','choisiriez','choisiraient'],
+    subjonctif:['choisisse','choisisses','choisisse','choisissions','choisissiez','choisissent']
+  },
+  vendre: {
+    meaning:'to sell', group:'-re',
+    present:['vends','vends','vend','vendons','vendez','vendent'],
+    passe_compose:['ai vendu','as vendu','a vendu','avons vendu','avez vendu','ont vendu'],
+    imparfait:['vendais','vendais','vendait','vendions','vendiez','vendaient'],
+    futur:['vendrai','vendras','vendra','vendrons','vendrez','vendront'],
+    conditionnel:['vendrais','vendrais','vendrait','vendrions','vendriez','vendraient'],
+    subjonctif:['vende','vendes','vende','vendions','vendiez','vendent']
+  },
+  attendre: {
+    meaning:'to wait (for)', group:'-re',
+    present:['attends','attends','attend','attendons','attendez','attendent'],
+    passe_compose:['ai attendu','as attendu','a attendu','avons attendu','avez attendu','ont attendu'],
+    imparfait:['attendais','attendais','attendait','attendions','attendiez','attendaient'],
+    futur:['attendrai','attendras','attendra','attendrons','attendrez','attendront'],
+    conditionnel:['attendrais','attendrais','attendrait','attendrions','attendriez','attendraient'],
+    subjonctif:['attende','attendes','attende','attendions','attendiez','attendent']
+  },
+  répondre: {
+    meaning:'to answer', group:'-re',
+    present:['réponds','réponds','répond','répondons','répondez','répondent'],
+    passe_compose:['ai répondu','as répondu','a répondu','avons répondu','avez répondu','ont répondu'],
+    imparfait:['répondais','répondais','répondait','répondions','répondiez','répondaient'],
+    futur:['répondrai','répondras','répondra','répondrons','répondrez','répondront'],
+    conditionnel:['répondrais','répondrais','répondrait','répondrions','répondriez','répondraient'],
+    subjonctif:['réponde','répondes','réponde','répondions','répondiez','répondent']
+  },
+  lire: {
+    meaning:'to read', group:'irrégulier',
+    present:['lis','lis','lit','lisons','lisez','lisent'],
+    passe_compose:['ai lu','as lu','a lu','avons lu','avez lu','ont lu'],
+    imparfait:['lisais','lisais','lisait','lisions','lisiez','lisaient'],
+    futur:['lirai','liras','lira','lirons','lirez','liront'],
+    conditionnel:['lirais','lirais','lirait','lirions','liriez','liraient'],
+    subjonctif:['lise','lises','lise','lisions','lisiez','lisent']
+  },
+  écrire: {
+    meaning:'to write', group:'irrégulier',
+    present:['écris','écris','écrit','écrivons','écrivez','écrivent'],
+    passe_compose:['ai écrit','as écrit','a écrit','avons écrit','avez écrit','ont écrit'],
+    imparfait:['écrivais','écrivais','écrivait','écrivions','écriviez','écrivaient'],
+    futur:['écrirai','écriras','écrira','écrirons','écrirez','écriront'],
+    conditionnel:['écrirais','écrirais','écrirait','écririons','écririez','écriraient'],
+    subjonctif:['écrive','écrives','écrive','écrivions','écriviez','écrivent']
+  },
+  connaître: {
+    meaning:'to know (a person/place)', group:'irrégulier',
+    present:['connais','connais','connaît','connaissons','connaissez','connaissent'],
+    passe_compose:['ai connu','as connu','a connu','avons connu','avez connu','ont connu'],
+    imparfait:['connaissais','connaissais','connaissait','connaissions','connaissiez','connaissaient'],
+    futur:['connaîtrai','connaîtras','connaîtra','connaîtrons','connaîtrez','connaîtront'],
+    conditionnel:['connaîtrais','connaîtrais','connaîtrait','connaîtrions','connaîtriez','connaîtraient'],
+    subjonctif:['connaisse','connaisses','connaisse','connaissions','connaissiez','connaissent']
+  },
+  dormir: {
+    meaning:'to sleep', group:'irrégulier',
+    present:['dors','dors','dort','dormons','dormez','dorment'],
+    passe_compose:['ai dormi','as dormi','a dormi','avons dormi','avez dormi','ont dormi'],
+    imparfait:['dormais','dormais','dormait','dormions','dormiez','dormaient'],
+    futur:['dormirai','dormiras','dormira','dormirons','dormirez','dormiront'],
+    conditionnel:['dormirais','dormirais','dormirait','dormirions','dormiriez','dormiraient'],
+    subjonctif:['dorme','dormes','dorme','dormions','dormiez','dorment']
+  },
+  boire: {
+    meaning:'to drink', group:'irrégulier',
+    present:['bois','bois','boit','buvons','buvez','boivent'],
+    passe_compose:['ai bu','as bu','a bu','avons bu','avez bu','ont bu'],
+    imparfait:['buvais','buvais','buvait','buvions','buviez','buvaient'],
+    futur:['boirai','boiras','boira','boirons','boirez','boiront'],
+    conditionnel:['boirais','boirais','boirait','boirions','boiriez','boiraient'],
+    subjonctif:['boive','boives','boive','buvions','buviez','boivent']
+  }
+};
+
+const TENSES = [
+  {id:'present', name:'Présent'},
+  {id:'passe_compose', name:'Passé composé'},
+  {id:'imparfait', name:'Imparfait'},
+  {id:'futur', name:'Futur simple'},
+  {id:'conditionnel', name:'Conditionnel'},
+  {id:'subjonctif', name:'Subjonctif'}
+];
+
+/* ---------- VOCABULARY ---------- */
+// Each: {fr, en, phon?, ex?, exEn?, theme, level}
+const VOCAB = [
+  // Greetings & basics (A1)
+  {fr:'bonjour', en:'hello / good morning', phon:'/bɔ̃ʒuʁ/', ex:'Bonjour, comment allez-vous ?', exEn:'Hello, how are you?', theme:'Basics', level:'A1'},
+  {fr:'bonsoir', en:'good evening', phon:'/bɔ̃swaʁ/', ex:'Bonsoir madame.', exEn:'Good evening, madam.', theme:'Basics', level:'A1'},
+  {fr:'salut', en:'hi / bye (informal)', phon:'/saly/', ex:'Salut ! Ça va ?', exEn:'Hi! How are you?', theme:'Basics', level:'A1'},
+  {fr:'merci', en:'thank you', phon:'/mɛʁsi/', ex:'Merci beaucoup !', exEn:'Thank you very much!', theme:'Basics', level:'A1'},
+  {fr:'s\'il vous plaît', en:'please (formal)', ex:'Un café, s\'il vous plaît.', exEn:'A coffee, please.', theme:'Basics', level:'A1'},
+  {fr:'oui', en:'yes', theme:'Basics', level:'A1'},
+  {fr:'non', en:'no', theme:'Basics', level:'A1'},
+  {fr:'au revoir', en:'goodbye', theme:'Basics', level:'A1'},
+  {fr:'à bientôt', en:'see you soon', theme:'Basics', level:'A1'},
+  {fr:'excusez-moi', en:'excuse me', theme:'Basics', level:'A1'},
+  {fr:'pardon', en:'sorry / pardon', theme:'Basics', level:'A1'},
+  {fr:'de rien', en:'you\'re welcome', theme:'Basics', level:'A1'},
+  {fr:'comment', en:'how', theme:'Basics', level:'A1'},
+  {fr:'pourquoi', en:'why', theme:'Basics', level:'A1'},
+  {fr:'où', en:'where', theme:'Basics', level:'A1'},
+  {fr:'quand', en:'when', theme:'Basics', level:'A1'},
+  {fr:'qui', en:'who', theme:'Basics', level:'A1'},
+  {fr:'que', en:'what (that)', theme:'Basics', level:'A1'},
+  {fr:'combien', en:'how much / how many', theme:'Basics', level:'A1'},
+
+  // Numbers & time
+  {fr:'un', en:'one', theme:'Numbers', level:'A1'},
+  {fr:'deux', en:'two', theme:'Numbers', level:'A1'},
+  {fr:'trois', en:'three', theme:'Numbers', level:'A1'},
+  {fr:'quatre', en:'four', theme:'Numbers', level:'A1'},
+  {fr:'cinq', en:'five', theme:'Numbers', level:'A1'},
+  {fr:'six', en:'six', theme:'Numbers', level:'A1'},
+  {fr:'sept', en:'seven', theme:'Numbers', level:'A1'},
+  {fr:'huit', en:'eight', theme:'Numbers', level:'A1'},
+  {fr:'neuf', en:'nine', theme:'Numbers', level:'A1'},
+  {fr:'dix', en:'ten', theme:'Numbers', level:'A1'},
+  {fr:'vingt', en:'twenty', theme:'Numbers', level:'A1'},
+  {fr:'cent', en:'hundred', theme:'Numbers', level:'A1'},
+  {fr:'mille', en:'thousand', theme:'Numbers', level:'A1'},
+  {fr:'premier', en:'first', theme:'Numbers', level:'A1'},
+  {fr:'aujourd\'hui', en:'today', theme:'Time', level:'A1'},
+  {fr:'demain', en:'tomorrow', theme:'Time', level:'A1'},
+  {fr:'hier', en:'yesterday', theme:'Time', level:'A1'},
+  {fr:'maintenant', en:'now', theme:'Time', level:'A1'},
+  {fr:'toujours', en:'always', theme:'Time', level:'A1'},
+  {fr:'jamais', en:'never', theme:'Time', level:'A1'},
+  {fr:'souvent', en:'often', theme:'Time', level:'A1'},
+  {fr:'parfois', en:'sometimes', theme:'Time', level:'A1'},
+  {fr:'le matin', en:'in the morning', theme:'Time', level:'A1'},
+  {fr:'le soir', en:'in the evening', theme:'Time', level:'A1'},
+  {fr:'la nuit', en:'at night', theme:'Time', level:'A1'},
+  {fr:'la semaine', en:'the week', theme:'Time', level:'A1'},
+  {fr:'le mois', en:'the month', theme:'Time', level:'A1'},
+  {fr:'l\'année', en:'the year', theme:'Time', level:'A1'},
+  {fr:'lundi', en:'Monday', theme:'Time', level:'A1'},
+  {fr:'mardi', en:'Tuesday', theme:'Time', level:'A1'},
+  {fr:'mercredi', en:'Wednesday', theme:'Time', level:'A1'},
+  {fr:'jeudi', en:'Thursday', theme:'Time', level:'A1'},
+  {fr:'vendredi', en:'Friday', theme:'Time', level:'A1'},
+  {fr:'samedi', en:'Saturday', theme:'Time', level:'A1'},
+  {fr:'dimanche', en:'Sunday', theme:'Time', level:'A1'},
+
+  // Family
+  {fr:'la famille', en:'the family', theme:'Family', level:'A1'},
+  {fr:'le père', en:'the father', theme:'Family', level:'A1'},
+  {fr:'la mère', en:'the mother', theme:'Family', level:'A1'},
+  {fr:'les parents', en:'the parents', theme:'Family', level:'A1'},
+  {fr:'le frère', en:'the brother', theme:'Family', level:'A1'},
+  {fr:'la sœur', en:'the sister', theme:'Family', level:'A1'},
+  {fr:'le fils', en:'the son', theme:'Family', level:'A1'},
+  {fr:'la fille', en:'the daughter / girl', theme:'Family', level:'A1'},
+  {fr:'le mari', en:'the husband', theme:'Family', level:'A1'},
+  {fr:'la femme', en:'the wife / woman', theme:'Family', level:'A1'},
+  {fr:'l\'enfant', en:'the child', theme:'Family', level:'A1'},
+  {fr:'le grand-père', en:'the grandfather', theme:'Family', level:'A1'},
+  {fr:'la grand-mère', en:'the grandmother', theme:'Family', level:'A1'},
+  {fr:'l\'oncle', en:'the uncle', theme:'Family', level:'A1'},
+  {fr:'la tante', en:'the aunt', theme:'Family', level:'A1'},
+  {fr:'le cousin', en:'the cousin', theme:'Family', level:'A1'},
+  {fr:'l\'ami', en:'the friend (m)', theme:'Family', level:'A1'},
+  {fr:'l\'amie', en:'the friend (f)', theme:'Family', level:'A1'},
+
+  // Food & drink
+  {fr:'le pain', en:'bread', theme:'Food', level:'A1'},
+  {fr:'l\'eau', en:'water', theme:'Food', level:'A1'},
+  {fr:'le café', en:'coffee', theme:'Food', level:'A1'},
+  {fr:'le thé', en:'tea', theme:'Food', level:'A1'},
+  {fr:'le lait', en:'milk', theme:'Food', level:'A1'},
+  {fr:'le fromage', en:'cheese', theme:'Food', level:'A1'},
+  {fr:'la viande', en:'meat', theme:'Food', level:'A1'},
+  {fr:'le poisson', en:'fish', theme:'Food', level:'A1'},
+  {fr:'le poulet', en:'chicken', theme:'Food', level:'A1'},
+  {fr:'la pomme', en:'apple', theme:'Food', level:'A1'},
+  {fr:'la banane', en:'banana', theme:'Food', level:'A1'},
+  {fr:'l\'orange', en:'orange', theme:'Food', level:'A1'},
+  {fr:'la tomate', en:'tomato', theme:'Food', level:'A1'},
+  {fr:'le légume', en:'vegetable', theme:'Food', level:'A1'},
+  {fr:'le fruit', en:'fruit', theme:'Food', level:'A1'},
+  {fr:'le repas', en:'the meal', theme:'Food', level:'A1'},
+  {fr:'le petit déjeuner', en:'breakfast', theme:'Food', level:'A1'},
+  {fr:'le déjeuner', en:'lunch', theme:'Food', level:'A1'},
+  {fr:'le dîner', en:'dinner', theme:'Food', level:'A1'},
+  {fr:'le restaurant', en:'restaurant', theme:'Food', level:'A1'},
+  {fr:'l\'addition', en:'the bill', theme:'Food', level:'A1'},
+  {fr:'le vin', en:'wine', theme:'Food', level:'A1'},
+  {fr:'la bière', en:'beer', theme:'Food', level:'A1'},
+  {fr:'le sucre', en:'sugar', theme:'Food', level:'A1'},
+  {fr:'le sel', en:'salt', theme:'Food', level:'A1'},
+
+  // Home
+  {fr:'la maison', en:'the house', theme:'Home', level:'A1'},
+  {fr:'l\'appartement', en:'the apartment', theme:'Home', level:'A1'},
+  {fr:'la chambre', en:'the bedroom', theme:'Home', level:'A1'},
+  {fr:'la cuisine', en:'the kitchen', theme:'Home', level:'A1'},
+  {fr:'la salle de bain', en:'the bathroom', theme:'Home', level:'A1'},
+  {fr:'le salon', en:'the living room', theme:'Home', level:'A1'},
+  {fr:'la porte', en:'the door', theme:'Home', level:'A1'},
+  {fr:'la fenêtre', en:'the window', theme:'Home', level:'A1'},
+  {fr:'la table', en:'the table', theme:'Home', level:'A1'},
+  {fr:'la chaise', en:'the chair', theme:'Home', level:'A1'},
+  {fr:'le lit', en:'the bed', theme:'Home', level:'A1'},
+  {fr:'le livre', en:'the book', theme:'Home', level:'A1'},
+
+  // Body & health
+  {fr:'le corps', en:'the body', theme:'Body', level:'A1'},
+  {fr:'la tête', en:'the head', theme:'Body', level:'A1'},
+  {fr:'les yeux', en:'the eyes', theme:'Body', level:'A1'},
+  {fr:'le nez', en:'the nose', theme:'Body', level:'A1'},
+  {fr:'la bouche', en:'the mouth', theme:'Body', level:'A1'},
+  {fr:'les oreilles', en:'the ears', theme:'Body', level:'A1'},
+  {fr:'les mains', en:'the hands', theme:'Body', level:'A1'},
+  {fr:'les pieds', en:'the feet', theme:'Body', level:'A1'},
+  {fr:'le cœur', en:'the heart', theme:'Body', level:'A1'},
+  {fr:'le médecin', en:'the doctor', theme:'Body', level:'A1'},
+  {fr:'malade', en:'sick', theme:'Body', level:'A1'},
+  {fr:'la santé', en:'health', theme:'Body', level:'A1'},
+
+  // Clothing
+  {fr:'le vêtement', en:'clothing', theme:'Clothing', level:'A1'},
+  {fr:'le pantalon', en:'pants', theme:'Clothing', level:'A1'},
+  {fr:'la chemise', en:'shirt', theme:'Clothing', level:'A1'},
+  {fr:'le t-shirt', en:'t-shirt', theme:'Clothing', level:'A1'},
+  {fr:'la robe', en:'dress', theme:'Clothing', level:'A1'},
+  {fr:'les chaussures', en:'shoes', theme:'Clothing', level:'A1'},
+  {fr:'le manteau', en:'coat', theme:'Clothing', level:'A1'},
+  {fr:'le chapeau', en:'hat', theme:'Clothing', level:'A1'},
+
+  // Weather
+  {fr:'le temps', en:'the weather / time', theme:'Weather', level:'A1'},
+  {fr:'le soleil', en:'the sun', theme:'Weather', level:'A1'},
+  {fr:'la pluie', en:'the rain', theme:'Weather', level:'A1'},
+  {fr:'la neige', en:'the snow', theme:'Weather', level:'A1'},
+  {fr:'le vent', en:'the wind', theme:'Weather', level:'A1'},
+  {fr:'chaud', en:'hot', theme:'Weather', level:'A1'},
+  {fr:'froid', en:'cold', theme:'Weather', level:'A1'},
+  {fr:'il fait beau', en:'the weather is nice', theme:'Weather', level:'A1'},
+
+  // Travel
+  {fr:'le voyage', en:'the trip', theme:'Travel', level:'A1'},
+  {fr:'la voiture', en:'the car', theme:'Travel', level:'A1'},
+  {fr:'le train', en:'the train', theme:'Travel', level:'A1'},
+  {fr:'l\'avion', en:'the plane', theme:'Travel', level:'A1'},
+  {fr:'le bus', en:'the bus', theme:'Travel', level:'A1'},
+  {fr:'le billet', en:'the ticket', theme:'Travel', level:'A1'},
+  {fr:'la gare', en:'the train station', theme:'Travel', level:'A1'},
+  {fr:'l\'aéroport', en:'the airport', theme:'Travel', level:'A1'},
+  {fr:'l\'hôtel', en:'the hotel', theme:'Travel', level:'A1'},
+  {fr:'la valise', en:'the suitcase', theme:'Travel', level:'A1'},
+  {fr:'la carte', en:'the map / card', theme:'Travel', level:'A1'},
+  {fr:'le passeport', en:'the passport', theme:'Travel', level:'A1'},
+
+  // Work & school
+  {fr:'le travail', en:'work', theme:'Work', level:'A1'},
+  {fr:'le bureau', en:'the office / desk', theme:'Work', level:'A1'},
+  {fr:'l\'école', en:'the school', theme:'Work', level:'A1'},
+  {fr:'l\'étudiant', en:'the student', theme:'Work', level:'A1'},
+  {fr:'le professeur', en:'the teacher', theme:'Work', level:'A1'},
+  {fr:'la leçon', en:'the lesson', theme:'Work', level:'A1'},
+  {fr:'l\'examen', en:'the exam', theme:'Work', level:'A1'},
+  {fr:'le métier', en:'the job / profession', theme:'Work', level:'A1'},
+  {fr:'l\'entreprise', en:'the company', theme:'Work', level:'A2'},
+  {fr:'le collègue', en:'the colleague', theme:'Work', level:'A2'},
+  {fr:'le salaire', en:'the salary', theme:'Work', level:'A2'},
+  {fr:'la réunion', en:'the meeting', theme:'Work', level:'A2'},
+
+  // City & places
+  {fr:'la ville', en:'the city', theme:'City', level:'A1'},
+  {fr:'le pays', en:'the country', theme:'City', level:'A1'},
+  {fr:'la rue', en:'the street', theme:'City', level:'A1'},
+  {fr:'le magasin', en:'the shop', theme:'City', level:'A1'},
+  {fr:'le marché', en:'the market', theme:'City', level:'A1'},
+  {fr:'la banque', en:'the bank', theme:'City', level:'A1'},
+  {fr:'la poste', en:'the post office', theme:'City', level:'A1'},
+  {fr:'l\'église', en:'the church', theme:'City', level:'A1'},
+  {fr:'le musée', en:'the museum', theme:'City', level:'A1'},
+  {fr:'le parc', en:'the park', theme:'City', level:'A1'},
+  {fr:'la plage', en:'the beach', theme:'City', level:'A1'},
+  {fr:'la montagne', en:'the mountain', theme:'City', level:'A1'},
+
+  // Hobbies
+  {fr:'le sport', en:'sport', theme:'Hobbies', level:'A1'},
+  {fr:'la musique', en:'music', theme:'Hobbies', level:'A1'},
+  {fr:'le film', en:'the movie', theme:'Hobbies', level:'A1'},
+  {fr:'la lecture', en:'reading', theme:'Hobbies', level:'A1'},
+  {fr:'voyager', en:'to travel', theme:'Hobbies', level:'A1'},
+  {fr:'cuisiner', en:'to cook', theme:'Hobbies', level:'A1'},
+  {fr:'danser', en:'to dance', theme:'Hobbies', level:'A1'},
+  {fr:'chanter', en:'to sing', theme:'Hobbies', level:'A1'},
+  {fr:'jouer', en:'to play', theme:'Hobbies', level:'A1'},
+  {fr:'le jeu', en:'the game', theme:'Hobbies', level:'A1'},
+
+  // Emotions & adjectives
+  {fr:'content', en:'happy', theme:'Emotions', level:'A1'},
+  {fr:'triste', en:'sad', theme:'Emotions', level:'A1'},
+  {fr:'fatigué', en:'tired', theme:'Emotions', level:'A1'},
+  {fr:'heureux', en:'happy / joyful', theme:'Emotions', level:'A1'},
+  {fr:'la peur', en:'fear', theme:'Emotions', level:'A1'},
+  {fr:'l\'amour', en:'love', theme:'Emotions', level:'A1'},
+  {fr:'grand', en:'big / tall', theme:'Adjectives', level:'A1'},
+  {fr:'petit', en:'small / short', theme:'Adjectives', level:'A1'},
+  {fr:'bon', en:'good', theme:'Adjectives', level:'A1'},
+  {fr:'mauvais', en:'bad', theme:'Adjectives', level:'A1'},
+  {fr:'nouveau', en:'new', theme:'Adjectives', level:'A1'},
+  {fr:'vieux', en:'old', theme:'Adjectives', level:'A1'},
+  {fr:'jeune', en:'young', theme:'Adjectives', level:'A1'},
+  {fr:'beau', en:'beautiful', theme:'Adjectives', level:'A1'},
+  {fr:'joli', en:'pretty', theme:'Adjectives', level:'A1'},
+  {fr:'facile', en:'easy', theme:'Adjectives', level:'A1'},
+  {fr:'difficile', en:'difficult', theme:'Adjectives', level:'A1'},
+  {fr:'intéressant', en:'interesting', theme:'Adjectives', level:'A1'},
+  {fr:'important', en:'important', theme:'Adjectives', level:'A1'},
+  {fr:'possible', en:'possible', theme:'Adjectives', level:'A1'},
+  {fr:'cher', en:'expensive / dear', theme:'Adjectives', level:'A1'},
+
+  // A2/B1/B2 expansion
+  {fr:'cependant', en:'however', theme:'Connectors', level:'A2'},
+  {fr:'pourtant', en:'yet / however', theme:'Connectors', level:'A2'},
+  {fr:'donc', en:'so / therefore', theme:'Connectors', level:'A2'},
+  {fr:'parce que', en:'because', theme:'Connectors', level:'A1'},
+  {fr:'bien que', en:'although (+ subjunctive)', theme:'Connectors', level:'B1'},
+  {fr:'afin que', en:'so that (+ subjunctive)', theme:'Connectors', level:'B1'},
+  {fr:'tandis que', en:'while / whereas', theme:'Connectors', level:'B1'},
+  {fr:'néanmoins', en:'nevertheless', theme:'Connectors', level:'B2'},
+  {fr:'en revanche', en:'on the other hand', theme:'Connectors', level:'B2'},
+  {fr:'d\'ailleurs', en:'moreover / besides', theme:'Connectors', level:'B2'},
+
+  {fr:'se rendre compte', en:'to realize', theme:'Expressions', level:'B1'},
+  {fr:'avoir l\'habitude de', en:'to be used to', theme:'Expressions', level:'B1'},
+  {fr:'avoir besoin de', en:'to need', theme:'Expressions', level:'A2'},
+  {fr:'avoir envie de', en:'to feel like / to want', theme:'Expressions', level:'A2'},
+  {fr:'avoir peur de', en:'to be afraid of', theme:'Expressions', level:'A2'},
+  {fr:'tenir à', en:'to care about / to be keen on', theme:'Expressions', level:'B1'},
+  {fr:'s\'occuper de', en:'to take care of', theme:'Expressions', level:'B1'},
+  {fr:'se souvenir de', en:'to remember', theme:'Expressions', level:'B1'},
+  {fr:'s\'agir de', en:'to be about / to concern', theme:'Expressions', level:'B1'},
+  {fr:'mettre en valeur', en:'to highlight / showcase', theme:'Expressions', level:'B2'},
+  {fr:'venir à bout de', en:'to overcome', theme:'Expressions', level:'B2'},
+  {fr:'tenir compte de', en:'to take into account', theme:'Expressions', level:'B2'},
+
+  {fr:'le comportement', en:'behavior', theme:'Society', level:'B1'},
+  {fr:'l\'environnement', en:'the environment', theme:'Society', level:'B1'},
+  {fr:'la société', en:'society', theme:'Society', level:'B1'},
+  {fr:'la culture', en:'culture', theme:'Society', level:'B1'},
+  {fr:'l\'économie', en:'the economy', theme:'Society', level:'B2'},
+  {fr:'la politique', en:'politics', theme:'Society', level:'B2'},
+  {fr:'le gouvernement', en:'the government', theme:'Society', level:'B2'},
+  {fr:'la mondialisation', en:'globalization', theme:'Society', level:'B2'},
+  {fr:'le chômage', en:'unemployment', theme:'Society', level:'B2'},
+  {fr:'les inégalités', en:'inequalities', theme:'Society', level:'B2'},
+  {fr:'le réchauffement climatique', en:'global warming', theme:'Society', level:'B2'},
+  {fr:'une enjeu', en:'a stake / issue', theme:'Society', level:'B2'},
+  {fr:'la source', en:'the source', theme:'Society', level:'B2'},
+  {fr:'la conséquence', en:'the consequence', theme:'Society', level:'B2'},
+  {fr:'la cause', en:'the cause', theme:'Society', level:'B2'},
+  {fr:'le but', en:'the goal', theme:'Society', level:'B1'},
+  {fr:'l\'objectif', en:'the objective', theme:'Society', level:'B1'},
+  {fr:'la solution', en:'the solution', theme:'Society', level:'B1'},
+  {fr:'le problème', en:'the problem', theme:'Society', level:'A2'},
+  {fr:'la raison', en:'the reason', theme:'Society', level:'A2'},
+
+  {fr:'penser', en:'to think', theme:'Verbs B1', level:'B1'},
+  {fr:'croire', en:'to believe', theme:'Verbs B1', level:'B1'},
+  {fr:'sembler', en:'to seem', theme:'Verbs B1', level:'B1'},
+  {fr:'devenir', en:'to become', theme:'Verbs B1', level:'B1'},
+  {fr:'permettre', en:'to allow', theme:'Verbs B1', level:'B1'},
+  {fr:'proposer', en:'to offer / to suggest', theme:'Verbs B1', level:'B1'},
+  {fr:'expliquer', en:'to explain', theme:'Verbs B1', level:'B1'},
+  {fr:'réussir', en:'to succeed', theme:'Verbs B1', level:'B1'},
+  {fr:'échouer', en:'to fail', theme:'Verbs B1', level:'B1'},
+  {fr:'améliorer', en:'to improve', theme:'Verbs B1', level:'B1'},
+  {fr:'développer', en:'to develop', theme:'Verbs B2', level:'B2'},
+  {fr:'envisager', en:'to consider', theme:'Verbs B2', level:'B2'},
+  {fr:'remettre en question', en:'to question / challenge', theme:'Verbs B2', level:'B2'},
+  {fr:'souligner', en:'to emphasize', theme:'Verbs B2', level:'B2'},
+  {fr:'approfondir', en:'to deepen', theme:'Verbs B2', level:'B2'},
+  {fr:'s\'avérer', en:'to turn out (to be)', theme:'Verbs B2', level:'B2'},
+
+  {fr:'l\'opinion', en:'opinion', theme:'Abstract', level:'B1'},
+  {fr:'le point de vue', en:'point of view', theme:'Abstract', level:'B1'},
+  {fr:'l\'avantage', en:'advantage', theme:'Abstract', level:'B1'},
+  {fr:'l\'inconvénient', en:'drawback', theme:'Abstract', level:'B1'},
+  {fr:'l\'exemple', en:'example', theme:'Abstract', level:'A2'},
+  {fr:'la différence', en:'difference', theme:'Abstract', level:'A2'},
+  {fr:'le résultat', en:'result', theme:'Abstract', level:'B1'},
+  {fr:'la méthode', en:'method', theme:'Abstract', level:'B1'},
+  {fr:'l\'idée', en:'idea', theme:'Abstract', level:'A2'},
+  {fr:'la question', en:'question', theme:'Abstract', level:'A2'},
+  {fr:'la réponse', en:'answer', theme:'Abstract', level:'A2'},
+  {fr:'la vérité', en:'truth', theme:'Abstract', level:'B1'},
+  {fr:'le sens', en:'meaning / direction', theme:'Abstract', level:'B1'},
+  {fr:'la liberté', en:'freedom', theme:'Abstract', level:'B1'},
+  {fr:'le bonheur', en:'happiness', theme:'Abstract', level:'B1'},
+  {fr:'l\'expérience', en:'experience', theme:'Abstract', level:'B1'},
+  {fr:'la connaissance', en:'knowledge', theme:'Abstract', level:'B1'},
+  {fr:'la recherche', en:'research', theme:'Abstract', level:'B2'},
+  {fr:'le progrès', en:'progress', theme:'Abstract', level:'B2'},
+  {fr:'la technologie', en:'technology', theme:'Abstract', level:'B1'}
+];
+
+/* ---------- STORIES ---------- */
+const STORIES = [
+  {
+    id:'s1', title:'Bonjour, je m\'appelle Marie', level:'A1',
+    subtitle:'A simple self-introduction',
+    text:`Bonjour ! Je m'appelle Marie. J'ai vingt-cinq ans. Je suis française et j'habite à Lyon avec mon chat, Minou.
+
+Je suis étudiante à l'université. J'étudie le français et l'anglais. J'aime beaucoup lire et écouter de la musique. Le matin, je prends un café et je mange une tartine avec du beurre et de la confiture.
+
+J'ai un frère et une sœur. Mon frère s'appelle Thomas, il a vingt-huit ans. Ma sœur s'appelle Julie, elle a vingt-deux ans. Nous sommes une famille très unie.
+
+Le weekend, je vais souvent au parc avec mes amis. Nous parlons, nous rions et nous nous promenons. J'aime aussi aller au cinéma. Mon film préféré est un film français.
+
+Et toi ? Comment tu t'appelles ?`,
+    questions:[
+      {q:'Où habite Marie ?', opts:['À Paris','À Lyon','À Marseille','À Bordeaux'], correct:1},
+      {q:'Quel est le nom de son chat ?', opts:['Tom','Minou','Félix','Rex'], correct:1},
+      {q:'Combien de frères et sœurs a-t-elle ?', opts:['Un frère','Une sœur','Un frère et une sœur','Elle est fille unique'], correct:2}
+    ]
+  },
+  {
+    id:'s2', title:'Au café', level:'A1',
+    subtitle:'Ordering in a café',
+    text:`Aujourd'hui, il fait beau. Je vais au café avec mon ami Paul. Nous sommes assis à une petite table, près de la fenêtre.
+
+Le serveur arrive. « Bonjour, qu'est-ce que vous désirez ? » demande-t-il.
+
+« Je voudrais un café crème, s'il vous plaît », dis-je.
+
+« Et moi, un jus d'orange et un croissant », ajoute Paul.
+
+« Très bien », répond le serveur.
+
+Le café est chaud et délicieux. Le croissant de Paul est doré et fondant. Nous parlons de notre journée. Paul travaille dans un bureau, et moi, je suis à la maison aujourd'hui.
+
+À la fin, je demande l'addition. « L'addition, s'il vous plaît ! » Le café coûte trois euros cinquante, le jus d'orange quatre euros, et le croissant deux euros vingt. Nous laissons un petit pourboire.
+
+« Merci, au revoir ! » disons-nous en sortant.`,
+    questions:[
+      {q:'Qu\'est-ce que l\'auteur commande ?', opts:['Un thé','Un café crème','Un espresso','Un chocolat chaud'], correct:1},
+      {q:'Combien coûte le café ?', opts:['2,20 €','3,50 €','4,00 €','5,00 €'], correct:1},
+      {q:'Où travaille Paul ?', opts:['Dans un café','À l\'université','Dans un bureau','À la maison'], correct:2}
+    ]
+  },
+  {
+    id:'s3', title:'Ma famille', level:'A1',
+    subtitle:'Talking about family',
+    text:`Je m'appelle Lucas. J'ai trente ans. Je vais vous présenter ma famille.
+
+Mon père s'appelle Jean. Il a cinquante-huit ans. Il est médecin à l'hôpital. Il est grand et il porte des lunettes. Il aime le football et la pêche.
+
+Ma mère s'appelle Claire. Elle a cinquante-cinq ans. Elle est professeur de mathématiques. Elle est petite et elle a les cheveux bruns. Elle aime lire et faire du jardinage.
+
+J'ai une sœur aînée, Sophie. Elle a trente-trois ans. Elle est mariée et elle a deux enfants : un garçon, Hugo, et une fille, Léa. Sophie est avocate à Paris.
+
+Mon frère cadet, Antoine, a vingt-sept ans. Il est étudiant en informatique. Il habite encore à la maison avec mes parents. Il adore les jeux vidéo et la musique rock.
+
+Nous habitons tous en France, mais pas dans la même ville. Nous nous réunissons à Noël et en été. J'aime beaucoup ma famille.`,
+    questions:[
+      {q:'Quelle est la profession du père de Lucas ?', opts:['Professeur','Avocat','Médecin','Ingénieur'], correct:2},
+      {q:'Combien d\'enfants a Sophie ?', opts:['Un','Deux','Trois','Aucun'], correct:1},
+      {q:'Où habite Antoine ?', opts:['À Paris','À Lyon','Chez ses parents','Seul en appartement'], correct:2}
+    ]
+  },
+  {
+    id:'s4', title:'Mon weekend à Paris', level:'A2',
+    subtitle:'A trip told in the past',
+    text:`Le weekend dernier, je suis allé(e) à Paris avec ma meilleure amie, Camille. Nous avons pris le train vendredi soir. Le voyage a duré deux heures.
+
+Nous sommes arrivées à la gare de Lyon vers vingt-deux heures. Nous avons pris un taxi jusqu'à notre hôtel, un petit hôtel près du quartier Latin. La chambre était simple mais propre, et nous étions très fatiguées.
+
+Samedi matin, nous nous sommes réveillées tôt. Nous avons pris un petit déjeuner dans une boulangerie : un café, un croissant et un pain au chocolat. Ensuite, nous avons visité la tour Eiffel. Il y avait beaucoup de monde, mais la vue était magnifique.
+
+L'après-midi, nous avons marché le long de la Seine. Nous avons vu Notre-Dame (de l'extérieur), le Louvre, et le jardin des Tuileries. Nous avons déjeuné dans un petit restaurant : une salade niçoise pour moi, et une quiche lorraine pour Camille.
+
+Le soir, nous sommes allées voir un spectacle au Moulin Rouge. C'était cher, mais vraiment impressionnant. Nous avons dîné dans un restaurant italien près de l'hôtel.
+
+Dimanche, nous avons visité Montmartre et la basilique du Sacré-Cœur. Nous avons acheté des souvenirs et nous avons pris beaucoup de photos. Nous sommes rentrées dimanche soir, contentes mais épuisées.
+
+Ce weekend restera un très bon souvenir.`,
+    questions:[
+      {q:'Comment sont-elles allées à Paris ?', opts:['En voiture','En avion','En train','En bus'], correct:2},
+      {q:'Qu\'ont-elles visité samedi après-midi ?', opts:['La tour Eiffel','Le Louvre et les Tuileries','Montmartre','Le Moulin Rouge'], correct:1},
+      {q:'Pourquoi le spectacle était-il spécial ?', opts:['C\'était gratuit','C\'était au Louvre','C\'était cher mais impressionnant','C\'était en français'], correct:2}
+    ]
+  },
+  {
+    id:'s5', title:'Une journée au travail', level:'A2',
+    subtitle:'Daily routine at the office',
+    text:`D'habitude, je me réveille à sept heures. Je prends une douche, je m'habille, et je prends un petit déjeuner rapide : un café et une tartine.
+
+Je pars de chez moi à huit heures moins le quart. Je prends le métro. En général, il y a beaucoup de monde le matin, alors je lis les nouvelles sur mon téléphone.
+
+J'arrive au bureau à neuf heures. Je commence par vérifier mes emails. Ensuite, j'ai souvent une réunion avec mon équipe à dix heures. Nous parlons des projets en cours et des problèmes à résoudre.
+
+À midi, je déjeune à la cantine de l'entreprise ou avec des collègues dans un restaurant près du bureau. Je prends presque toujours une salade ou un sandwich.
+
+L'après-midi, je travaille sur mon ordinateur. Je rédige des rapports, je réponds aux clients, et je prépare des présentations. Je finis ma journée à dix-huit heures.
+
+Le soir, je rentre chez moi, je prépare le dîner, et je me détends devant un film ou un livre. Je me couche vers vingt-trois heures.
+
+C'est une journée typique, mais j'aime mon travail.`,
+    questions:[
+      {q:'À quelle heure se réveille-t-il/elle ?', opts:['6h30','7h00','7h45','8h00'], correct:1},
+      {q:'Que fait-il/elle pendant le trajet en métro ?', opts:['Il/elle dort','Il/elle lit un livre','Il/elle lit les nouvelles','Il/elle travaille'], correct:2},
+      {q:'À quelle heure finit-il/elle sa journée ?', opts:['17h','17h30','18h','18h30'], correct:2}
+    ]
+  },
+  {
+    id:'s6', title:'Voyage en train', level:'A2',
+    subtitle:'A train journey with a surprise',
+    text:`L'été dernier, j'ai décidé de voyager seul(e) en train à travers le sud de la France. J'avais acheté un billet Interrail deux mois avant.
+
+Mon premier arrêt était Avignon. La gare était petite mais charmante. J'ai marché jusqu'au centre historique et j'ai visité le palais des Papes. C'était impressionnant.
+
+Le lendemain, je suis allé(e) à Marseille. J'ai adoré le Vieux-Port et j'ai mangé une bouillabaisse dans un petit restaurant. Le poisson était frais et le bouillon délicieux.
+
+Mais le moment le plus mémorable du voyage, c'était dans le train entre Marseille et Nice. J'étais assis(e) près de la fenêtre, et je regardais la mer. Une personne âgée s'est assise en face de moi. Elle s'appelait Madame Durand. Elle avait quatre-vingts ans et elle voyageait seule pour revoir la maison de son enfance.
+
+Nous avons parlé pendant deux heures. Elle m'a raconté sa vie, ses voyages, et ses souvenirs. J'ai appris beaucoup de choses sur l'histoire de la région. Quand nous sommes arrivé(e)s à Nice, elle m'a invité(e) à prendre un café. Nous avons passé une heure ensemble à discuter.
+
+Ce voyage m'a appris quelque chose d'important : les rencontres inattendues sont souvent les plus belles.`,
+    questions:[
+      {q:'Quel type de billet avait l\'auteur ?', opts:['Un billet simple','Un billet Interrail','Un billet première classe','Un billet étudiant'], correct:1},
+      {q:'Qu\'a mangé l\'auteur à Marseille ?', opts:['Une pizza','Une bouillabaisse','Une salade','Une quiche'], correct:1},
+      {q:'Qui était Madame Durand ?', opts:['Une guide touristique','Une vieille dame dans le train','La propriétaire de l\'hôtel','Une amie d\'enfance'], correct:1}
+    ]
+  },
+  {
+    id:'s7', title:'L\'entretien d\'embauche', level:'B1',
+    subtitle:'A job interview',
+    text:`Ce matin, j'avais un entretien d'embauche très important. Je postulais pour un poste de chef de projet dans une entreprise de communication. Je m'étais préparé(e) pendant des jours.
+
+Je suis arrivé(e) quinze minutes en avance. La réceptionniste m'a demandé de patienter dans la salle d'attente. J'étais nerveux/nervouse, alors j'ai relu mes notes une dernière fois.
+
+À neuf heures précises, la directrice des ressources humaines m'a fait entrer dans son bureau. Elle s'appelait Madame Lefèvre. Elle était souriante mais sérieuse.
+
+« Bonjour, asseyez-vous. Pouvez-vous vous présenter ? » m'a-t-elle demandé.
+
+J'ai expliqué mon parcours : mes études en communication, mes trois années d'expérience dans une agence, et les projets dont j'avais été responsable. Elle m'a posé des questions sur mes qualités et mes défauts. J'ai répondu que j'étais organisé(e) et créatif/créative, mais que je pouvais être parfois trop exigeant(e) avec moi-même.
+
+Ensuite, elle m'a présenté un cas pratique : organiser le lancement d'un nouveau produit en trois mois. J'ai proposé un plan détaillé avec des étapes, des budgets, et une équipe. Elle avait l'air satisfaite.
+
+À la fin, elle m'a demandé si j'avais des questions. J'ai posé des questions sur l'équipe, les projets à venir, et les possibilités d'évolution. Elle a répondu avec patience.
+
+« Nous vous contacterons la semaine prochaine », m'a-t-elle dit en me serrant la main.
+
+Je suis sorti(e) du bâtiment avec un sentiment mitigé. J'avais l'impression d'avoir bien réussi, mais on ne sait jamais. Deux jours plus tard, j'ai reçu un email : j'étais pris(e). J'étais fou/folle de joie !`,
+    questions:[
+      {q:'Pour quel type de poste l\'auteur postulait-il/elle ?', opts:['Développeur web','Chef de projet','Designer graphique','Comptable'], correct:1},
+      {q:'Quelle qualité l\'auteur a-t-il/elle mentionnée ?', opts:['Être très sociable','Être organisé(e) et créatif/créative','Parler cinq langues','Avoir de l\'expérience à l\'international'], correct:1},
+      {q:'Qu\'a fait l\'auteur pendant le cas pratique ?', opts:['Il/elle a refusé de répondre','Il/elle a proposé un plan détaillé','Il/elle a demandé de l\'aide','Il/elle a changé de sujet'], correct:1}
+    ]
+  },
+  {
+    id:'s8', title:'Un problème à résoudre', level:'B1',
+    subtitle:'Solving a problem at work',
+    text:`Quand je travaillais dans une petite entreprise, nous avons rencontré un problème sérieux. Un de nos clients les plus importants était mécontent : nos livraisons étaient en retard depuis trois semaines.
+
+Mon directeur m'a convoqué(e) dans son bureau. « Il faut trouver une solution rapidement, m'a-t-il dit. Si nous perdons ce client, ce sera très grave. »
+
+J'ai d'abord analysé la situation. J'ai parlé avec l'équipe logistique et j'ai découvert la cause du problème : notre fournisseur principal avait des difficultés financières et ne pouvait plus livrer à temps.
+
+J'ai proposé trois solutions possibles. Premièrement, changer de fournisseur immédiatement. Deuxièmement, négocier avec le fournisseur actuel pour qu'il priorise nos commandes. Troisièmement, utiliser un transporteur plus rapide, même si cela coûtait plus cher.
+
+Mon directeur a choisi la troisième option. J'ai contacté le nouveau transporteur, et en quarante-huit heures, nous avions un contrat. J'ai aussi appelé le client pour l'informer des changements et lui offrir une réduction sur sa prochaine commande.
+
+Le client a apprécié notre réactivité. Non seulement il est resté, mais il a même augmenté le volume de ses commandes. Mon directeur m'a félicité(e) devant toute l'équipe.
+
+Cette expérience m'a appris qu'un problème bien analysé est déjà à moitié résolu.`,
+    questions:[
+      {q:'Quelle était la cause du problème ?', opts:['Les employés étaient en grève','Le fournisseur avait des difficultés financières','Le client avait annulé sa commande','Le transporteur avait perdu les colis'], correct:1},
+      {q:'Combien de solutions l\'auteur a-t-il/elle proposées ?', opts:['Une','Deux','Trois','Quatre'], correct:2},
+      {q:'Quelle a été la réaction du client ?', opts:['Il a quitté l\'entreprise','Il est resté et a augmenté ses commandes','Il a exigé un remboursement','Il a porté plainte'], correct:1}
+    ]
+  },
+  {
+    id:'s9', title:'Mon opinion sur la technologie', level:'B1',
+    subtitle:'Expressing opinions',
+    text:`Aujourd'hui, la technologie fait partie de notre vie quotidienne. Personnellement, je pense qu'elle a autant d'avantages que d'inconvénients.
+
+D'un côté, elle nous facilite la vie. Grâce à Internet, nous pouvons communiquer avec des personnes du monde entier en quelques secondes. Nous avons accès à une quantité incroyable d'informations. Les applications nous aident à travailler, à apprendre, et à nous organiser.
+
+D'un autre côté, je crois que nous devenons trop dépendants de nos téléphones. Beaucoup de gens passent des heures sur les réseaux sociaux, ce qui peut causer de l'anxiété et de l'isolement. Les enfants, en particulier, devraient passer plus de temps dehors et moins de temps devant un écran.
+
+À mon avis, il faut trouver un équilibre. La technologie est un outil formidable, mais elle ne doit pas remplacer les relations humaines. Par exemple, je préfère rencontrer mes amis en personne plutôt que de leur envoyer des messages.
+
+En conclusion, je dirais que la technologie n'est ni bonne ni mauvaise en soi. Tout dépend de la façon dont nous l'utilisons. Si nous en faisons un usage raisonnable, elle peut vraiment améliorer notre vie.`,
+    questions:[
+      {q:'Quelle est l\'opinion générale de l\'auteur ?', opts:['La technologie est toujours positive','La technologie est toujours négative','Elle a des avantages et des inconvénients','Il faut l\'interdire'], correct:2},
+      {q:'Quel danger l\'auteur identifie-t-il pour les enfants ?', opts:['Ils dépensent trop d\'argent','Ils passent trop de temps devant les écrans','Ils ne savent pas lire','Ils ne parlent plus français'], correct:1},
+      {q:'Quelle solution propose l\'auteur ?', opts:['Interdire les téléphones','Trouver un équilibre','Utiliser seulement Internet au travail','Ne pas avoir de réseaux sociaux'], correct:1}
+    ]
+  },
+  {
+    id:'s10', title:'Le changement climatique', level:'B2',
+    subtitle:'An abstract, argumentative text',
+    text:`Le changement climatique constitue sans doute le défi le plus pressing de notre époque. Contrairement à d'autres problèmes, ses conséquences ne connaissent pas de frontières : elles touchent aussi bien les pays riches que les pays pauvres, même si ces derniers en subissent les effets de manière disproportionnée.
+
+Les causes en sont bien identifiées. L'utilisation massive d'énergies fossiles — pétrole, charbon, gaz — libère dans l'atmosphère des gaz à effet de serre qui réchauffent la planète. La déforestation, l'agriculture intensive et l'industrie contribuent également au phénomène. Depuis la révolution industrielle, la température moyenne de la Terre a déjà augmenté d'environ un degré Celsius, et les scientifiques prévoient une hausse bien plus importante si rien n'est fait.
+
+Les conséquences, elles, sont déjà visibles. La fonte des glaciers, la montée du niveau des mers, la multiplication des événements météorologiques extrêmes — canicules, inondations, incendies — en sont des manifestations concrètes. La biodiversité recule à un rythme alarmant, et certaines régions du monde deviennent progressivement inhabitables.
+
+Face à cette situation, plusieurs pistes se dessinent. La transition énergétique est évidemment centrale : il s'agit de remplacer les énergies fossiles par des sources renouvelables — solaire, éolien, hydraulique. Mais cela ne suffira pas. Il faut aussi repenser nos modes de consommation, réduire le gaspillage, et imaginer une croissance qui ne dépende pas de l'exploitation illimitée des ressources.
+
+Certains objecteront que ces transformations coûtent cher et menacent l'emploi. C'est un argument recevable à court terme, mais à long terme, le coût de l'inaction sera infiniment supérieur. Les emplois verts, d'ailleurs, représentent déjà un secteur dynamique.
+
+En définitive, la question n'est pas de savoir si nous pouvons nous permettre d'agir, mais si nous pouvons nous permettre de ne pas le faire.`,
+    questions:[
+      {q:'Selon l\'auteur, pourquoi le changement climatique est-il unique ?', opts:['Il ne touche que les pays riches','Ses conséquences ne connaissent pas de frontières','Il est facile à résoudre','Il n\'a pas de causes identifiées'], correct:1},
+      {q:'Quelle hausse de température est mentionnée depuis la révolution industrielle ?', opts:['0,5°C','1°C','2°C','3°C'], correct:1},
+      {q:'Que répond l\'auteur à l\'objection économique ?', opts:['Il est d\'accord','Il dit que le coût de l\'inaction sera supérieur','Il propose d\'arrêter toute industrie','Il ne répond pas'], correct:1}
+    ]
+  },
+  {
+    id:'s11', title:'La société moderne', level:'B2',
+    subtitle:'Reflecting on modern society',
+    text:`Vivre dans la société moderne, c'est naviguer en permanence entre des injonctions contradictoires. On nous encourage à être productifs, mais aussi à prendre soin de notre bien-être. On nous pousse à consommer, tout en nous rappelant qu'il faut préserver la planète. On valorise l'individualisme, mais on déplore la solitude.
+
+Cette tension se manifeste particulièrement dans notre rapport au travail. Autrefois, l'identité d'une personne était largement définie par son métier. Aujourd'hui, cette conception est remise en question. De plus en plus de gens refusent de se réduire à leur profession et cherchent un sens plus large à leur existence. Le phénomène des « démissions silencieuses » ou des reconversions professionnelles tardives en témoigne.
+
+Les relations sociales, elles aussi, ont été profondément transformées. Les réseaux sociaux nous donnent l'illusion d'être connectés en permanence, mais cette connexion est souvent superficielle. On compte des milliers d'« amis » en ligne, tout en se sentant profondément seul. Les sociologues parlent d'ailleurs d'une « crise du lien social » qui touche particulièrement les jeunes.
+
+Pourtant, il serait exagéré de dresser un tableau uniquement noir. La société moderne offre aussi des possibilités inédites : accès à la culture, mobilité, diversité des modes de vie, capacité à se mobiliser pour des causes communes. Les mouvements citoyens récents autour de l'environnement ou de la justice sociale montrent qu'une certaine forme d'engagement reste vivante.
+
+Le défi qui nous attend est donc de construire une société qui concilie progrès technique et épanouissement humain, liberté individuelle et solidarité collective. Ce n'est pas une mince affaire, mais c'est sans doute la condition pour que les générations futures puissent vivre dans un monde habitable — au sens propre comme au sens figuré.`,
+    questions:[
+      {q:'Selon l\'auteur, quel est le problème central de la société moderne ?', opts:['Le manque de technologie','Les injonctions contradictoires','L\'excès de loisirs','Le manque d\'éducation'], correct:1},
+      {q:'Que critiquent les sociologues concernant les réseaux sociaux ?', opts:['Ils sont trop chers','Ils créent une connexion superficielle','Ils sont interdits aux jeunes','Ils ne fonctionnent pas bien'], correct:1},
+      {q:'Quelle note d\'espoir l\'auteur mentionne-t-il ?', opts:['La technologie va tout résoudre','Les jeunes sont apathiques','Les mouvements citoyens restent vivants','Les gouvernements agissent efficacement'], correct:2}
+    ]
+  },
+  {
+    id:'s12', title:'L\'art et la culture', level:'B2',
+    subtitle:'On the role of art in society',
+    text:`On a souvent tendance à considérer l'art comme un luxe, une activité réservée à une élite ou aux moments de prospérité. Cette vision me semble réductrice, voire dangereuse. L'art n'est pas un ornement de la société ; il en est le battement de cœur.
+
+D'abord, l'art remplit une fonction de témoignage. Chaque époque produit des œuvres qui reflètent ses questionnements, ses peurs, ses espoirs. Les tableaux de Goya sur la guerre, les romans de Dostoïevski sur la condition humaine, les chansons de Léo Ferré sur la révolte : tous nous permettent de comprendre ce qu'ont vécu ceux qui nous ont précédés. Sans l'art, l'histoire ne serait qu'une suite de dates et de batailles.
+
+Ensuite, l'art a le pouvoir de nous transformer. Une œuvre puissante peut nous bouleverser, nous faire voir le monde autrement, ébranler nos certitudes. Pensez à la première fois que vous avez lu un livre qui a changé votre façon de penser, ou entendu une musique qui vous a donné des frissons. Ces expériences ne sont pas anodines : elles élargissent notre humanité.
+
+Certes, on peut objecter que l'art contemporain est parfois difficile d'accès, voire hermétique. C'est un débat légitime. Mais la difficulté ne doit pas être confondue avec l'inutilité. Une œuvre qui résiste à la compréhension immédiate nous oblige à faire un effort, et cet effort est en soi formateur.
+
+Il me semble donc essentiel que l'art reste accessible au plus grand nombre. Cela passe par un financement public de la culture, par une éducation artistique dès le plus jeune âge, et par une certaine humilité de la part des artistes et des institutions. L'art n'a pas à être compris par tous de la même manière, mais il doit pouvoir être rencontré par tous.
+
+Car au fond, une société qui néglige sa vie culturelle est une société qui s'appauvrit, même si son économie prospère.`,
+    questions:[
+      {q:'Quelle vision de l\'art l\'auteur critique-t-il ?', opts:['L\'art comme activité populaire','L\'art comme luxe réservé à une élite','L\'art comme activité politique','L\'art comme divertissement'], correct:1},
+      {q:'Quelle fonction de l\'art est mentionnée en premier ?', opts:['Divertir','Témoigner','Enrichir','Éduquer'], correct:1},
+      {q:'Quelle solution l\'auteur propose-t-il pour l\'accès à l\'art ?', opts:['Rendre l\'art gratuit','Un financement public et une éducation artistique','Interdire l\'art contemporain','Laisser le marché décider'], correct:1}
+    ]
+  }
+];
+
+/* ---------- GRAMMAR ---------- */
+const GRAMMAR = [
+  {
+    id:'g1', title:'Articles: definite, indefinite, partitive', level:'A1',
+    body:`
+      <p>French has three kinds of articles. Choosing the right one is one of the first things to master.</p>
+      <table>
+        <tr><th></th><th>Masculine</th><th>Feminine</th><th>Plural</th></tr>
+        <tr><td>Definite (the)</td><td>le (l' before vowel)</td><td>la (l')</td><td>les</td></tr>
+        <tr><td>Indefinite (a/some)</td><td>un</td><td>une</td><td>des</td></tr>
+        <tr><td>Partitive (some)</td><td>du (de l')</td><td>de la (de l')</td><td>des</td></tr>
+      </table>
+      <p><b>Definite</b> = specific thing: <i>le livre</i> (the book).</p>
+      <p><b>Indefinite</b> = one of many: <i>un livre</i> (a book).</p>
+      <p><b>Partitive</b> = some of an uncountable thing: <i>du pain</i> (some bread), <i>de la musique</i> (some music).</p>
+      <div class="ex">Je mange <b>du</b> pain avec <b>de la</b> confiture.<span class="tr">I'm eating some bread with some jam.</span></div>
+      <div class="ex">Il y a <b>des</b> livres sur <b>la</b> table.<span class="tr">There are some books on the table.</span></div>
+      <p><b>Negation rule:</b> indefinite and partitive articles become <b>de</b> after a negative: <i>Je n'ai pas <b>de</b> pain.</i></p>
+    `
+  },
+  {
+    id:'g2', title:'Gender of nouns', level:'A1',
+    body:`
+      <p>Every French noun is masculine or feminine. There's no perfect rule, but here are strong patterns:</p>
+      <p><b>Usually masculine:</b> words ending in -age (<i>le fromage</i>), -ment (<i>le gouvernement</i>), -eau (<i>le bateau</i>), -isme (<i>le tourisme</i>).</p>
+      <p><b>Usually feminine:</b> words ending in -tion (<i>la nation</i>), -sion (<i>la décision</i>), -té (<i>la liberté</i>), -ette (<i>la fourchette</i>), -ence (<i>la différence</i>).</p>
+      <p><b>Exceptions exist</b> — <i>la plage</i>, <i>le squelette</i>, <i>le muscle</i>. Learn the article with every noun!</p>
+      <div class="ex">Un <b>voyage</b> en <b>France</b>.<span class="tr">A trip to France. (m + f)</span></div>
+    `
+  },
+  {
+    id:'g3', title:'Present tense of -ER verbs', level:'A1',
+    body:`
+      <p>90% of French verbs are -ER verbs. They follow one pattern. Take the stem (infinitive minus -er) and add:</p>
+      <table>
+        <tr><th>je</th><td>-e</td></tr>
+        <tr><th>tu</th><td>-es</td></tr>
+        <tr><th>il/elle</th><td>-e</td></tr>
+        <tr><th>nous</th><td>-ons</td></tr>
+        <tr><th>vous</th><td>-ez</td></tr>
+        <tr><th>ils/elles</th><td>-ent</td></tr>
+      </table>
+      <div class="ex">parler → je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b>, nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b></div>
+      <p>Note: the endings -e, -es, -ent are <b>silent</b>. So je parle / tu parles / ils parlent sound identical!</p>
+      <p><b>Spelling changes:</b> -ger keeps the 'e' before a/o (nous mang<b>eons</b>); -cer uses ç before a/o (nous commen<b>ç</b>ons).</p>
+    `
+  },
+  {
+    id:'g4', title:'Present tense of -IR and -RE verbs', level:'A1',
+    body:`
+      <p><b>Regular -IR verbs</b> (like finir) add -is, -is, -it, -issons, -issez, -issent:</p>
+      <div class="ex">finir → je finis, tu finis, il finit, nous finissons, vous finissez, ils finissent</div>
+      <p><b>Regular -RE verbs</b> (like vendre) drop the -e and add -s, -s, nothing, -ons, -ez, -ent:</p>
+      <div class="ex">vendre → je vends, tu vends, il vend, nous vendons, vous vendez, ils vendent</div>
+      <p>Many common -IR verbs are irregular (partir, sortir, dormir, venir…). Learn them as vocabulary.</p>
+    `
+  },
+  {
+    id:'g5', title:'Passé composé', level:'A2',
+    body:`
+      <p>The passé composé is the main past tense for completed actions. It's formed with:</p>
+      <p><b>auxiliary (avoir or être) + past participle</b></p>
+      <p><b>Most verbs use avoir:</b></p>
+      <div class="ex">J'<b>ai</b> mangé. / Tu <b>as</b> fini. / Ils <b>ont</b> vendu.</div>
+      <p><b>14 movement/reflexive verbs use être</b> (DR MRS VANDERTRAMP): devenir, revenir, monter, rester, sortir, venir, aller, naître, descendre, entrer, rentrer, tomber, retourner, arriver, mourir, partir — plus all reflexive verbs.</p>
+      <div class="ex">Je <b>suis</b> allé(e) à Paris. / Elle <b>est</b> partie.</div>
+      <p><b>Agreement:</b> with <b>être</b>, the past participle agrees with the subject (elle est allé<b>e</b>, ils sont allé<b>s</b>). With <b>avoir</b>, no agreement unless a direct object comes before the verb.</p>
+      <p><b>Negation</b> wraps the auxiliary: Je <b>n'</b>ai <b>pas</b> mangé.</p>
+    `
+  },
+  {
+    id:'g6', title:'Imparfait', level:'A2',
+    body:`
+      <p>The imparfait describes ongoing or habitual past actions, states, and background. Take the <b>nous</b> form of the present, drop -ons, and add:</p>
+      <table>
+        <tr><th>je</th><td>-ais</td></tr>
+        <tr><th>tu</th><td>-ais</td></tr>
+        <tr><th>il/elle</th><td>-ait</td></tr>
+        <tr><th>nous</th><td>-ions</td></tr>
+        <tr><th>vous</th><td>-iez</td></tr>
+        <tr><th>ils/elles</th><td>-aient</td></tr>
+      </table>
+      <div class="ex">nous parlons → je parl<b>ais</b>, tu parl<b>ais</b>, il parl<b>ait</b>, nous parl<b>ions</b>, vous parl<b>iez</b>, ils parl<b>aient</b></div>
+      <p>Only irregular stem: <b>être → ét-</b> (j'<b>étais</b>).</p>
+      <p><b>When to use imparfait vs passé composé?</b> Imparfait = background, habit, description. Passé composé = completed action, event. Often they work together:</p>
+      <div class="ex">Il <b>pleuvait</b> (background) quand je <b>suis sorti</b> (event).<span class="tr">It was raining when I went out.</span></div>
+    `
+  },
+  {
+    id:'g7', title:'Futur simple', level:'A2',
+    body:`
+      <p>The futur simple expresses future actions. Take the <b>infinitive</b> (for -RE verbs, drop the final -e) and add: -ai, -as, -a, -ons, -ez, -ont.</p>
+      <div class="ex">parler → je parler<b>ai</b>, tu parler<b>as</b>, il parler<b>a</b>, nous parler<b>ons</b>, vous parler<b>ez</b>, ils parler<b>ont</b></div>
+      <div class="ex">vendre → je vendr<b>ai</b> (drop the -e)</div>
+      <p>Many common verbs have <b>irregular stems</b> but keep the regular endings:</p>
+      <table>
+        <tr><th>être</th><td>ser-</td></tr>
+        <tr><th>avoir</th><td>aur-</td></tr>
+        <tr><th>aller</th><td>ir-</td></tr>
+        <tr><th>faire</th><td>fer-</td></tr>
+        <tr><th>venir</th><td>viendr-</td></tr>
+        <tr><th>voir</th><td>verr-</td></tr>
+        <tr><th>pouvoir</th><td>pourr-</td></tr>
+        <tr><th>vouloir</th><td>voudr-</td></tr>
+        <tr><th>savoir</th><td>saur-</td></tr>
+      </table>
+      <p><b>Futur proche</b> (aller + infinitive) is used for the near future: <i>Je <b>vais</b> manger</i> = I'm going to eat.</p>
+    `
+  },
+  {
+    id:'g8', title:'Conditionnel présent', level:'B1',
+    body:`
+      <p>The conditionnel expresses politeness, hypothetical situations, and "would + verb". It's formed with the <b>futur stem + imparfait endings</b> (-ais, -ais, -ait, -ions, -iez, -aient).</p>
+      <div class="ex">parler → je parler<b>ais</b>, nous parler<b>ions</b></div>
+      <div class="ex">être → je ser<b>ais</b>, avoir → j'aur<b>ais</b>, aller → j'ir<b>ais</b></div>
+      <p><b>Uses:</b></p>
+      <p>• Politeness: <i>Je <b>voudrais</b> un café.</i> (I would like a coffee.)</p>
+      <p>• Hypothesis with <i>si</i> + imparfait: <i>Si j'<b>avais</b> le temps, je <b>voyagerais</b>.</i></p>
+      <p>• Advice: <i>Tu <b>devrais</b> dormir.</i> (You should sleep.)</p>
+      <p>• Future-in-the-past: <i>Il a dit qu'il <b>viendrait</b>.</i> (He said he would come.)</p>
+    `
+  },
+  {
+    id:'g9', title:'Subjonctif (introduction)', level:'B1',
+    body:`
+      <p>The subjunctive expresses doubt, desire, emotion, necessity. It's triggered by certain expressions and conjunctions.</p>
+      <p><b>Formation:</b> take the <b>ils</b> form of the present, drop -ent, add -e, -es, -e, -ions, -iez, -ent.</p>
+      <div class="ex">parlent → parl- → que je parl<b>e</b>, que nous parl<b>ions</b></div>
+      <p>Many common verbs are irregular: <b>être</b> (sois…), <b>avoir</b> (aie…), <b>faire</b> (fasse…), <b>pouvoir</b> (puisse…), <b>vouloir</b> (veuille…), <b>aller</b> (aille…), <b>savoir</b> (sache…), <b>falloir</b> (qu'il faille).</p>
+      <p><b>Triggers:</b></p>
+      <p>• Desire: <i>Je veux que tu <b>vien nes</b>.</i></p>
+      <p>• Emotion: <i>Je suis content que vous <b>soyez</b> là.</i></p>
+      <p>• Necessity: <i>Il faut que je <b>parte</b>.</i></p>
+      <p>• Doubt: <i>Je ne pense pas qu'il <b>ait</b> raison.</i></p>
+      <p>• Conjunctions: <i>bien que, pour que, avant que, jusqu'à ce que</i> + subjunctive.</p>
+      <p><b>Indicative after:</b> penser que, croire que, il est certain que, parce que, quand, si.</p>
+    `
+  },
+  {
+    id:'g10', title:'Object pronouns: COD and COI', level:'A2',
+    body:`
+      <p>French uses pronouns to replace nouns and avoid repetition.</p>
+      <p><b>Direct object (COD)</b> — answers "who?" or "what?": me, te, le/la, nous, vous, les.</p>
+      <div class="ex">Je vois <b>Pierre</b>. → Je <b>le</b> vois.</div>
+      <div class="ex">Je mange <b>la pomme</b>. → Je <b>la</b> mange.</div>
+      <p><b>Indirect object (COI)</b> — answers "to whom?": me, te, <b>lui</b>, nous, vous, <b>leur</b>. Used with verbs that take <b>à + person</b>.</p>
+      <div class="ex">Je parle <b>à Marie</b>. → Je <b>lui</b> parle.</div>
+      <div class="ex">J'écris <b>à mes amis</b>. → Je <b>leur</b> écris.</div>
+      <p><b>Position:</b> pronouns go <b>before</b> the verb (or before the auxiliary in compound tenses):</p>
+      <div class="ex">Je <b>lui</b> ai parlé. / Je <b>les</b> ai vus.</div>
+      <p>Order when multiple pronouns: me/te/se/nous/vous → le/la/les → lui/leur → y → en → verb.</p>
+    `
+  },
+  {
+    id:'g11', title:'Pronouns Y and EN', level:'B1',
+    body:`
+      <p><b>Y</b> replaces a place or a thing introduced by <b>à</b>.</p>
+      <div class="ex">Je vais <b>à Paris</b>. → J'<b>y</b> vais. (I'm going there.)</div>
+      <div class="ex">Je pense <b>à mon travail</b>. → J'<b>y</b> pense. (I think about it.)</div>
+      <p><b>EN</b> replaces a quantity or a thing introduced by <b>de</b>.</p>
+      <div class="ex">J'ai <b>trois frères</b>. → J'<b>en</b> ai trois. (I have three of them.)</div>
+      <div class="ex">Je parle <b>de ce livre</b>. → J'<b>en</b> parle. (I talk about it.)</div>
+      <p>Position: same as other pronouns, before the verb. In compound tenses, <b>en</b> agrees with the past participle when it replaces a direct object:</p>
+      <div class="ex">Des fleurs ? J'<b>en</b> ai acheté<b>s</b>.</div>
+    `
+  },
+  {
+    id:'g12', title:'Relative pronouns: qui, que, où, dont', level:'B1',
+    body:`
+      <p>Relative pronouns link clauses and refer back to a noun.</p>
+      <p><b>qui</b> = subject (who/that):</p>
+      <div class="ex">L'homme <b>qui</b> parle est mon père.<span class="tr">The man who is speaking is my father.</span></div>
+      <p><b>que</b> (qu') = direct object (whom/that):</p>
+      <div class="ex">Le livre <b>que</b> je lis est intéressant.<span class="tr">The book that I'm reading is interesting.</span></div>
+      <p><b>où</b> = where/when:</p>
+      <div class="ex">La ville <b>où</b> j'habite est grande.<span class="tr">The city where I live is big.</span></div>
+      <p><b>dont</b> = of which / of whom (replaces de + noun):</p>
+      <div class="ex">Le film <b>dont</b> je parle est excellent.<span class="tr">The film (that) I'm talking about is excellent.</span></div>
+      <p><b>ce qui / ce que / ce dont</b> = when there's no antecedent:</p>
+      <div class="ex">Je ne comprends pas <b>ce que</b> tu dis.<span class="tr">I don't understand what you're saying.</span></div>
+    `
+  },
+  {
+    id:'g13', title:'Negation', level:'A1',
+    body:`
+      <p>Standard negation wraps the verb with <b>ne … pas</b> (n' before vowel):</p>
+      <div class="ex">Je <b>ne</b> sais <b>pas</b>. / Il <b>n'</b>a <b>pas</b> compris.</div>
+      <p><b>Other negative forms:</b></p>
+      <table>
+        <tr><th>ne … jamais</th><td>never</td></tr>
+        <tr><th>ne … plus</th><td>no longer</td></tr>
+        <tr><th>ne … rien</th><td>nothing</td></tr>
+        <tr><th>ne … personne</th><td>nobody</td></tr>
+        <tr><th>ne … que</th><td>only</td></tr>
+      </table>
+      <div class="ex">Je <b>ne</b> fume <b>jamais</b>. / Il <b>n'</b>a <b>rien</b> dit. / Je <b>ne</b> bois <b>que</b> de l'eau.</div>
+      <p>In compound tenses, <b>rien</b> and <b>personne</b> go around the participle: <i>Je n'ai <b>rien vu</b>. Je n'ai vu <b>personne</b>.</i></p>
+      <p>In spoken French, <b>ne</b> is often dropped: <i>Je sais pas.</i></p>
+    `
+  },
+  {
+    id:'g14', title:'Asking questions', level:'A1',
+    body:`
+      <p>Three ways to ask a yes/no question, from formal to informal:</p>
+      <p><b>1. Inversion</b> (formal): <i>Parles-tu français ?</i></p>
+      <p><b>2. Est-ce que</b> (neutral): <i>Est-ce que tu parles français ?</i></p>
+      <p><b>3. Intonation</b> (informal): <i>Tu parles français ?</i></p>
+      <p><b>Question words:</b></p>
+      <table>
+        <tr><th>qui</th><td>who</td></tr>
+        <tr><th>que / quoi</th><td>what</td></tr>
+        <tr><th>où</th><td>where</td></tr>
+        <tr><th>quand</th><td>when</td></tr>
+        <tr><th>comment</th><td>how</td></tr>
+        <tr><th>pourquoi</th><td>why</td></tr>
+        <tr><th>combien</th><td>how much/many</td></tr>
+        <tr><th>quel / quelle / quels / quelles</th><td>which / what</td></tr>
+      </table>
+      <div class="ex"><b>Où</b> habites-tu ? / <b>Quelle</b> heure est-il ? / Tu viens <b>quand</b> ?</div>
+    `
+  },
+  {
+    id:'g15', title:'Adjective agreement and placement', level:'A1',
+    body:`
+      <p>Adjectives agree in gender and number with the noun they modify:</p>
+      <table>
+        <tr><th>Masc. sing.</th><td>grand</td></tr>
+        <tr><th>Fem. sing.</th><td>grand<b>e</b></td></tr>
+        <tr><th>Masc. pl.</th><td>grand<b>s</b></td></tr>
+        <tr><th>Fem. pl.</th><td>grand<b>es</b></td></tr>
+      </table>
+      <p><b>Spelling changes:</b> -eux → -euse, -er → -ère, -el → -elle, -et → -ète, -f → -ve, -er → -ère, -c → -che.</p>
+      <p><b>Placement:</b> most adjectives go <b>after</b> the noun: <i>une voiture <b>rouge</b></i>.</p>
+      <p>Short, common adjectives go <b>before</b> — remember <b>BAGS</b>: Beauty, Age, Goodness, Size: <i>un <b>beau</b> jardin, une <b>jeune</b> fille, un <b>bon</b> ami, un <b>grand</b> homme</i>.</p>
+    `
+  },
+  {
+    id:'g16', title:'Comparatives and superlatives', level:'A2',
+    body:`
+      <p><b>Comparative:</b> plus / moins / aussi + adjective + <b>que</b></p>
+      <div class="ex">Paul est <b>plus grand que</b> Marie. / Ce livre est <b>aussi intéressant que</b> l'autre.</div>
+      <p><b>Superlative:</b> le/la/les + plus / moins + adjective</p>
+      <div class="ex">C'est <b>le plus grand</b> immeuble de la ville.</div>
+      <p><b>Irregulars:</b></p>
+      <table>
+        <tr><th>bon (good)</th><td>meilleur (better/best)</td></tr>
+        <tr><th>mauvais (bad)</th><td>pire / plus mauvais (worse/worst)</td></tr>
+        <tr><th>bien (well)</th><td>mieux (better/best)</td></tr>
+      </table>
+      <div class="ex">Ce gâteau est <b>meilleur que</b> l'autre. / C'est <b>la meilleure</b> solution.</div>
+    `
+  },
+  {
+    id:'g17', title:'Prepositions of place and movement', level:'A2',
+    body:`
+      <p><b>With countries:</b></p>
+      <p>• Feminine countries and masculine starting with vowel → <b>en</b>: <i>en France, en Iran</i></p>
+      <p>• Masculine consonant → <b>au</b>: <i>au Canada, au Japon</i></p>
+      <p>• Plural → <b>aux</b>: <i>aux États-Unis, aux Pays-Bas</i></p>
+      <p>• Cities → <b>à</b>: <i>à Paris, à Lyon</i></p>
+      <p><b>Origin (from):</b> de, du, des, de</p>
+      <div class="ex">Je viens <b>de</b> France. / <b>du</b> Canada. / <b>des</b> États-Unis. / <b>de</b> Paris.</div>
+      <p><b>Other common prepositions:</b></p>
+      <table>
+        <tr><td>dans</td><td>in / inside</td></tr>
+        <tr><td>sur</td><td>on</td></tr>
+        <tr><td>sous</td><td>under</td></tr>
+        <tr><td>devant / derrière</td><td>in front of / behind</td></tr>
+        <tr><td>entre / parmi</td><td>between / among</td></tr>
+        <tr><td>près de / loin de</td><td>near / far from</td></tr>
+        <tr><td>chez</td><td>at the place of</td></tr>
+      </table>
+      <div class="ex">Je vais <b>chez</b> le médecin. / Il est <b>chez</b> lui.</div>
+    `
+  },
+  {
+    id:'g18', title:'Reflexive verbs (verbes pronominaux)', level:'A2',
+    body:`
+      <p>Reflexive verbs describe actions you do to yourself. They use a reflexive pronoun (me, te, se, nous, vous, se) and <b>always</b> take <b>être</b> in the passé composé.</p>
+      <div class="ex">Je <b>me</b> lave. / Tu <b>te</b> lèves. / Il <b>se</b> couche. / Nous <b>nous</b> habillons.</div>
+      <p>In passé composé, the past participle agrees with the subject (usually):</p>
+      <div class="ex">Elle <b>s'</b>est lavé<b>e</b>. / Ils <b>se</b> sont levé<b>s</b>.</div>
+      <p><b>Common reflexive verbs:</b> se lever (to get up), se coucher (to go to bed), s'habiller (to get dressed), se brosser (les dents) (to brush), se promener (to walk), s'amuser (to have fun), se reposer (to rest), se dépêcher (to hurry).</p>
+      <p>In negative: <i>Je <b>ne</b> me lève <b>pas</b> tôt.</i></p>
+    `
+  },
+  {
+    id:'g19', title:'Si clauses (hypothetical)', level:'B1',
+    body:`
+      <p>French uses three main "si" patterns for hypotheses:</p>
+      <p><b>1. Real / likely (present → future):</b></p>
+      <div class="ex">Si <b>il fait</b> beau, nous <b>irons</b> à la plage.<span class="tr">If the weather is nice, we'll go to the beach.</span></div>
+      <p><b>2. Unreal in the present (imparfait → conditionnel):</b></p>
+      <div class="ex">Si <b>j'avais</b> le temps, je <b>voyagerais</b>.<span class="tr">If I had time, I would travel.</span></div>
+      <p><b>3. Unreal in the past (plus-que-parfait → conditionnel passé):</b></p>
+      <div class="ex">Si <b>j'avais su</b>, je <b>serais venu</b>.<span class="tr">If I had known, I would have come.</span></div>
+      <p><b>Never</b> put the future or conditional directly after "si": <i>Si je <b>serai</b>…</i> ❌ → <i>Si je <b>suis</b>…</i> ✓</p>
+    `
+  },
+  {
+    id:'g20', title:'Discours rapporté (reported speech)', level:'B1',
+    body:`
+      <p>When reporting what someone said, tenses shift if the introductory verb is in the past:</p>
+      <table>
+        <tr><th>Direct</th><th>Reported (past intro)</th></tr>
+        <tr><td>présent</td><td>imparfait</td></tr>
+        <tr><td>passé composé</td><td>plus-que-parfait</td></tr>
+        <tr><td>futur simple</td><td>conditionnel présent</td></tr>
+        <tr><td>impératif</td><td>de + infinitive</td></tr>
+      </table>
+      <div class="ex">Il dit : « Je <b>suis</b> malade. » → Il dit qu'il <b>est</b> malade.</div>
+      <div class="ex">Il a dit : « Je <b>suis</b> malade. » → Il a dit qu'il <b>était</b> malade.</div>
+      <div class="ex">Elle a dit : « Je <b>viendrai</b>. » → Elle a dit qu'elle <b>viendrait</b>.</div>
+      <div class="ex">Il m'a dit : « <b>Viens</b> ! » → Il m'a dit <b>de venir</b>.</div>
+      <p>Time markers also change: aujourd'hui → ce jour-là, hier → la veille, demain → le lendemain.</p>
+    `
+  },
+  {
+    id:'g21', title:'Participe présent and gérondif', level:'B1',
+    body:`
+      <p>The <b>participe présent</b> ends in -ant and is invariable. It expresses cause or simultaneity:</p>
+      <div class="ex"><b>Travaillant</b> beaucoup, il est fatigué.<span class="tr">Working a lot, he is tired.</span></div>
+      <p>The <b>gérondif</b> = en + participe présent. It means "while …ing" or "by …ing":</p>
+      <div class="ex">Il apprend le français <b>en regardant</b> des films.<span class="tr">He learns French by watching movies.</span></div>
+      <div class="ex"><b>En marchant</b>, elle réfléchit.<span class="tr">While walking, she thinks.</span></div>
+      <p>Only three irregulars: <b>ayant</b> (avoir), <b>étant</b> (être), <b>sachant</b> (savoir).</p>
+    `
+  },
+  {
+    id:'g22', title:'Plus-que-parfait and passé récent', level:'B1',
+    body:`
+      <p><b>Plus-que-parfait</b> = the "past before the past". Formed with imparfait of avoir/être + past participle.</p>
+      <div class="ex">Quand je suis arrivé, ils <b>étaient</b> déjà <b>partis</b>.<span class="tr">When I arrived, they had already left.</span></div>
+      <div class="ex">Elle <b>avait</b> déjà <b>mangé</b> quand tu as appelé.</div>
+      <p><b>Passé récent</b> = venir de + infinitive. Something that just happened:</p>
+      <div class="ex">Je <b>vien de</b> finir. / Nous <b>venons de</b> manger.<span class="tr">I just finished. / We just ate.</span></div>
+    `
+  },
+  {
+    id:'g23', title:'Passive voice', level:'B2',
+    body:`
+      <p>The passive is formed with <b>être + past participle + par/de + agent</b>. The participle agrees with the subject.</p>
+      <div class="ex">Le livre <b>est lu</b> par l'étudiant.<span class="tr">The book is read by the student.</span></div>
+      <div class="ex">La ville <b>a été détruite</b> par la guerre.<span class="tr">The city was destroyed by the war.</span></div>
+      <p>Use <b>de</b> instead of <b>par</b> with verbs of description/feeling: <i>Il est aimé <b>de</b> tous.</i></p>
+      <p>In French, the passive is less common than in English. Often we prefer <b>on</b>:</p>
+      <div class="ex">On <b>vend</b> des fleurs. (Flowers are sold / They sell flowers.)</div>
+    `
+  },
+  {
+    id:'g24', title:'Subjonctif passé and advanced uses', level:'B2',
+    body:`
+      <p>The <b>subjunctive past</b> = subjunctive of avoir/être + past participle. Used for actions that are completed before the main verb:</p>
+      <div class="ex">Je suis content que tu <b>aies réussi</b>.<span class="tr">I'm glad you passed.</span></div>
+      <p><b>Advanced subjunctive triggers:</b></p>
+      <p>• <b>Il faut que</b>, <b>il est essentiel que</b>, <b>il est important que</b></p>
+      <p>• <b>bien que</b>, <b>quoique</b> (+ subj.) vs <b>malgré</b> (+ noun)</p>
+      <p>• <b>pour que</b> (+ subj.) vs <b>pour</b> (+ inf.)</p>
+      <p>• <b>avant que</b> (+ subj.) vs <b>avant de</b> (+ inf.)</p>
+      <p>• <b>à condition que</b>, <b>pourvu que</b>, <b>de crainte que</b></p>
+      <p><b>Subjunctive vs indicative after certain verbs</b> — nuance:</p>
+      <div class="ex">Je <b>pense</b> qu'il <b>est</b> là. (I believe he is — affirmative)</div>
+      <div class="ex">Je <b>ne pense pas</b> qu'il <b>soit</b> là. (I doubt he is — negative → subj.)</div>
+    `
+  }
+];
+
+/* ---------- DAILY PLAN (60 days) ---------- */
+// Generated programmatically from a curriculum template
+const CURRICULUM = [
+  // Week 1 (days 1-7): A1 foundations
+  {week:1, level:'A1', focus:'Alphabet, sounds, greetings', tasks:['Learn the French alphabet and key sounds (nasal vowels, u/ou, é/è)','Memorize greetings: bonjour, bonsoir, salut, au revoir, merci, s\'il vous plaît','Practice: introduce yourself (Je m\'appelle…, J\'ai … ans, J\'habite à…)','Vocabulary: 20 basics words (flashcards)','Reading: Story "Bonjour, je m\'appelle Marie"']},
+  {week:1, level:'A1', focus:'Subject pronouns & être/avoir', tasks:['Review yesterday\'s vocab (10 min)','Learn subject pronouns: je, tu, il/elle, nous, vous, ils/elles','Study present tense of être and avoir','Write 10 sentences using être and avoir','Verb drill: 15 min on être/avoir']},
+  {week:1, level:'A1', focus:'Numbers 0-69 & articles', tasks:['Learn numbers 0-69 (pattern: 70 = 60+10, etc. — tomorrow)','Grammar: definite articles (le, la, les) and indefinite (un, une, des)','Practice with objects around you: le livre, la table, les chaises','Vocabulary: 15 family members','Reading: Story "Ma famille"']},
+  {week:1, level:'A1', focus:'Numbers 70-1000 & -ER verbs', tasks:['Learn numbers 70-1000 (soixante-dix, quatre-vingts, etc.)','Grammar: present tense of regular -ER verbs','Conjugate 5 -ER verbs: parler, manger, travailler, aimer, habiter','Write about your daily routine (5 sentences)','Vocabulary: 15 numbers & time words']},
+  {week:1, level:'A1', focus:'Negation & questions', tasks:['Review -ER verbs (5 min)','Grammar: negation (ne…pas, ne…jamais, ne…rien)','Grammar: asking questions (est-ce que, inversion, intonation)','Translate 10 English questions into French','Vocabulary: question words (qui, que, où, quand, comment, pourquoi)']},
+  {week:1, level:'A1', focus:'Gender, adjectives & -IR/-RE verbs', tasks:['Grammar: gender patterns, adjective agreement','Learn BAGS adjectives that go before the noun','Grammar: present tense of -IR (finir) and -RE (vendre) verbs','Vocabulary: 20 adjectives','Reading: Story "Au café"']},
+  {week:1, level:'A1', focus:'Week 1 review', tasks:['Review all vocab from week 1 (flashcards, hard cards only)','Re-read both stories aloud','Take a self-quiz: write 20 sentences using everything learned','Listen to 30 min of slow French (podcast/YouTube)','Plan week 2']},
+
+  // Week 2 (days 8-14): A1 consolidation
+  {week:2, level:'A1', focus:'Passé composé with avoir', tasks:['Grammar: passé composé with avoir (regular participles)','Learn past participles of -ER (-é), -IR (-i), -RE (-u) verbs','Practice: turn 10 present-tense sentences into passé composé','Vocabulary: 15 food words','Drill: avoir + 5 verbs']},
+  {week:2, level:'A1', focus:'Passé composé with être', tasks:['Learn DR MRS VANDERTRAMP verbs (use être)','Grammar: agreement of past participle with être','Practice: conjugate aller, venir, partir, sortir, arriver in passé composé','Vocabulary: 15 travel words','Reading: Story "Mon weekend à Paris"']},
+  {week:2, level:'A1', focus:'Imparfait', tasks:['Grammar: imparfait formation (nous-stem + endings)','Contrast: passé composé (event) vs imparfait (background)','Practice: describe your childhood (5 sentences in imparfait)','Vocabulary: 15 time markers (souvent, parfois, tous les jours…)','Verb drill: 15 min']},
+  {week:2, level:'A1', focus:'Futur simple & futur proche', tasks:['Grammar: futur proche (aller + infinitive)','Grammar: futur simple (infinitive + endings)','Practice: write your plans for next year (5 futur simple, 5 futur proche)','Vocabulary: 15 work/school words','Reading: Story "Une journée au travail"']},
+  {week:2, level:'A1', focus:'Object pronouns (COD/COI)', tasks:['Grammar: direct object pronouns (me, te, le/la, nous, vous, les)','Grammar: indirect object pronouns (me, te, lui, nous, vous, leur)','Practice: rewrite 10 sentences replacing the object with a pronoun','Vocabulary: 15 home words','Verb drill: 15 min']},
+  {week:2, level:'A1', focus:'Prepositions & possessives', tasks:['Grammar: prepositions of place (dans, sur, sous, devant, derrière)','Grammar: prepositions with countries/cities (en, au, aux, à)','Grammar: possessive adjectives (mon, ma, mes, ton, ta, tes…)','Vocabulary: 15 clothing words','Reading: Story "Voyage en train"']},
+  {week:2, level:'A1', focus:'Week 2 review + A1 checkpoint', tasks:['Full A1 vocab review (flashcards, all themes)','Re-read all 6 stories aloud, record yourself','Write a 150-word text: your life, your past, your future','Self-test: can you order food, give directions, talk about your past?','Celebrate: you\'re finishing A1! 🎉']},
+
+  // Week 3 (days 15-21): A2 start
+  {week:3, level:'A2', focus:'Conditionnel présent', tasks:['Grammar: conditionnel formation (futur stem + imparfait endings)','Uses: politeness (je voudrais), hypothesis, advice','Practice: write 10 polite requests','Vocabulary: 15 emotion words','Verb drill: conditionnel of 5 verbs']},
+  {week:3, level:'A2', focus:'Reflexive verbs', tasks:['Grammar: reflexive verbs in present, passé composé, imparfait','Learn 10 common reflexive verbs (se lever, s\'habiller, se brosser les dents…)','Write your morning routine using reflexive verbs','Vocabulary: 15 body & health words','Reading: re-read "Une journée au travail"']},
+  {week:3, level:'A2', focus:'Comparatives & superlatives', tasks:['Grammar: comparatives (plus/moins/aussi…que)','Grammar: superlatives (le/la/les plus/moins)','Irregulars: bon→meilleur, mauvais→pire, bien→mieux','Practice: compare 5 things in your life','Vocabulary: 15 city & places words']},
+  {week:3, level:'A2', focus:'Relative pronouns (qui, que, où)', tasks:['Grammar: qui (subject), que (object), où (place/time)','Practice: combine 10 pairs of sentences with relative pronouns','Vocabulary: 15 hobby words','Reading: Story "L\'entretien d\'embauche"','Listen to 30 min of French audio']},
+  {week:3, level:'A2', focus:'Pronouns Y and EN', tasks:['Grammar: Y (replaces à + place/thing)','Grammar: EN (replaces de + thing/quantity)','Practice: rewrite 10 sentences using y/en','Vocabulary: 15 connector words (cependant, donc, pourtant…)','Verb drill: 15 min']},
+  {week:3, level:'A2', focus:'Expressing opinions & needs', tasks:['Learn phrases: avoir besoin de, avoir envie de, avoir peur de, penser que, croire que','Grammar: opinion phrases + indicative','Practice: write your opinion on 3 topics (100 words each)','Vocabulary: 15 abstract words (l\'opinion, la raison, le but…)','Reading: Story "Un problème à résoudre"']},
+  {week:3, level:'A2', focus:'Week 3 review', tasks:['Review all A2 vocab so far','Re-read all stories, note new words','Write a 200-word text: your opinion on technology','Self-test: can you express opinions, describe past events, make plans?','Plan week 4']},
+
+  // Week 4 (days 22-28): A2 consolidation
+  {week:4, level:'A2', focus:'Subjonctif introduction', tasks:['Grammar: subjunctive formation (ils-stem + endings)','Learn irregular subjunctives: être, avoir, faire, pouvoir, vouloir, aller','Triggers: il faut que, je veux que, je suis content que','Practice: 10 sentences with subjunctive','Vocabulary: 15 society words']},
+  {week:4, level:'A2', focus:'Si clauses', tasks:['Grammar: si + présent → futur (real)','Grammar: si + imparfait → conditionnel (unreal present)','Practice: write 5 real and 5 unreal hypotheses','Vocabulary: 15 expression phrases','Reading: Story "Mon opinion sur la technologie"']},
+  {week:4, level:'A2', focus:'Discours rapporté', tasks:['Grammar: reported speech with present intro (no change)','Grammar: reported speech with past intro (tense shifts)','Practice: transform 10 direct quotes into reported speech','Vocabulary: 15 more society words','Verb drill: 15 min']},
+  {week:4, level:'A2', focus:'Participe présent & gérondif', tasks:['Grammar: participe présent (-ant form)','Grammar: gérondif (en + -ant)','Practice: 10 sentences with gérondif','Vocabulary: 15 verbs B1','Reading: re-read stories you struggled with']},
+  {week:4, level:'A2', focus:'Plus-que-parfait & passé récent', tasks:['Grammar: plus-que-parfait (had + past participle)','Grammar: passé récent (venir de + infinitive)','Practice: tell a story mixing passé composé, imparfait, plus-que-parfait','Vocabulary: 15 more abstract words','Listening: 30 min French podcast']},
+  {week:4, level:'A2', focus:'Passive voice', tasks:['Grammar: passive voice formation (être + participe + par/de)','When to use passive vs on + active','Practice: transform 10 active sentences into passive','Vocabulary: 15 verbs B1-B2','Reading: Story "Le changement climatique"']},
+  {week:4, level:'A2', focus:'Week 4 review + A2 checkpoint', tasks:['Full vocab review','Write a 300-word essay: "Mon opinion sur la société moderne"','Self-test: can you argue, report speech, use subjunctive?','Listen to 30 min of native French (news, podcast)','Celebrate: you\'re finishing A2! 🎉']},
+
+  // Week 5 (days 29-35): B1 start
+  {week:5, level:'B1', focus:'Subjonctif advanced', tasks:['Grammar: subjunctive past (ait été, aies fait…)','Advanced triggers: bien que, pour que, avant que, de crainte que','Subjunctive vs indicative after penser/croire','Practice: 15 sentences mixing both','Vocabulary: 15 verbs B2']},
+  {week:5, level:'B1', focus:'Advanced relative pronouns', tasks:['Grammar: dont (replaces de + noun)','Grammar: ce qui / ce que / ce dont','Practice: rewrite 10 sentences with dont','Vocabulary: 15 connectors B2','Reading: Story "La société moderne"']},
+  {week:5, level:'B1', focus:'Nuances of past tenses', tasks:['Review: passé composé vs imparfait vs plus-que-parfait','Literary simple tenses (recognition only): passé simple of être, avoir, and common -ER/-IR verbs','Practice: write a short story using all past tenses','Vocabulary: 15 more abstract words','Verb drill: 20 min']},
+  {week:5, level:'B1', focus:'Conditionnel passé & hypothesis', tasks:['Grammar: conditionnel passé (aurais + past participle)','Si + plus-que-parfait → conditionnel passé','Practice: regrets and alternative pasts (10 sentences)','Vocabulary: 15 expressions B2','Reading: Story "L\'art et la culture"']},
+  {week:5, level:'B1', focus:'Nominalization & formal writing', tasks:['Grammar: turning verbs/adjectives into nouns (la croissance, la décision, le changement)','Useful for essays and formal writing','Practice: rewrite 10 sentences using nominalization','Vocabulary: 15 academic/formal words','Writing: 250-word argumentative text']},
+  {week:5, level:'B1', focus:'Linking words & discourse markers', tasks:['Learn: en revanche, néanmoins, d\'ailleurs, en effet, par conséquent, en conclusion','Practice: write a structured argument (thesis, arguments, conclusion) on a B1 topic','Vocabulary: 15 more B2 words','Listening: 45 min of French radio/TV']},
+  {week:5, level:'B1', focus:'Week 5 review', tasks:['Review all B1 vocab','Re-read all stories, summarize each in 3 sentences','Write a 400-word essay on a B1 topic','Self-test: can you argue, summarize, use subjunctive fluently?','Plan week 6']},
+
+  // Week 6 (days 36-42): B1 consolidation
+  {week:6, level:'B1', focus:'Synthesis of tenses', tasks:['Mix all tenses in a 300-word narrative','Focus on smooth transitions between tenses','Review: all 30 verbs in all 6 tenses','Vocabulary: review hard cards only','Listening: 45 min French film with subtitles']},
+  {week:6, level:'B1', focus:'Formal letters & emails', tasks:['Learn structure of formal French letter (formule d\'appel, corps, formule de politesse)','Practice: write a formal complaint letter','Practice: write a job application email','Vocabulary: 15 professional/formal phrases','Reading: re-read "L\'entretien d\'embauche"']},
+  {week:6, level:'B1', focus:'Oral expression prep', tasks:['Practice: 5-minute monologue on a B1 topic (record yourself)','Learn fillers and connectors for speech: en fait, alors, donc, enfin, je veux dire','Practice: describe a graph or image in French','Vocabulary: 15 oral expression phrases','Listening: 45 min podcast, take notes']},
+  {week:6, level:'B1', focus:'Reading comprehension B1', tasks:['Read 2 authentic B1 texts (news articles)','Note unknown words, look up, add to vocab deck','Summarize each text in 100 words','Practice: answer comprehension questions','Vocabulary: add 20 new words from texts']},
+  {week:6, level:'B1', focus:'Writing B1 essays', tasks:['Learn essay structure: introduction, développement, conclusion','Write 2 essays (300 words each) on B1 topics','Topics: technology, environment, education','Self-correct using grammar reference','Vocabulary: 15 essay connectors']},
+  {week:6, level:'B1', focus:'Listening & comprehension B1', tasks:['Listen to 1h of native French (TV5Monde, RFI)','Take notes, summarize orally','Watch a French film with French subtitles','Note 20 new expressions','Review weak grammar points']},
+  {week:6, level:'B1', focus:'Week 6 review + B1 checkpoint', tasks:['Full B1 vocab review','Write a 500-word essay on a B1 topic','Self-test: DELF B1-style tasks','Speak for 10 min on a B1 topic (record)','Celebrate: you\'re at B1! 🎉']},
+
+  // Week 7 (days 43-49): B1→B2 transition
+  {week:7, level:'B2', focus:'Advanced subjunctive', tasks:['Subjunctive vs indicative — all nuances','Subjunctive after superlatives, indefinite antecedents','Practice: 20 complex sentences','Vocabulary: 20 B2 abstract words','Reading: re-read "La société moderne"']},
+  {week:7, level:'B2', focus:'Stylistic devices & register', tasks:['Learn: formal vs informal register','Stylistic devices: repetition, enumeration, rhetorical question','Practice: rewrite a text in 3 different registers','Vocabulary: 15 literary/formal words','Writing: 400-word text with varied register']},
+  {week:7, level:'B2', focus:'Synthesis & summary', tasks:['Learn how to summarize a text in French (reformulation, synthèse)','Practice: summarize a 500-word article in 150 words','Learn: objective vs subjective language','Vocabulary: 15 summary phrases','Reading: authentic B2 article']},
+  {week:7, level:'B2', focus:'Argumentation B2', tasks:['Learn structure of B2 argumentation (thèse, antithèse, synthèse)','Practice: write a 500-word argumentative essay','Use advanced connectors: en revanche, néanmoins, il n\'en reste pas moins que','Vocabulary: 15 argument phrases','Self-correct against B2 criteria']},
+  {week:7, level:'B2', focus:'Oral B2 prep', tasks:['Practice: 10-minute presentation on a B2 topic','Debate: argue for and against a topic','Learn: how to reformulate, concede, counter-argue','Vocabulary: 15 debate phrases','Listening: 1h of French debate/discussion']},
+  {week:7, level:'B2', focus:'Cultural immersion', tasks:['Read a short story by a French author (Camus, Pagnol, Duras)','Watch a French film without subtitles','Research a French-speaking country/culture','Write a 300-word cultural reflection','Vocabulary: 15 cultural words']},
+  {week:7, level:'B2', focus:'Week 7 review', tasks:['Review all B2 vocab','Write a 600-word synthesis essay','Self-test: can you argue, summarize, use subjunctive fluently?','Speak for 15 min on a B2 topic','Plan week 8']},
+
+  // Week 8 (days 50-56): B2 consolidation
+  {week:8, level:'B2', focus:'DELF B2 reading prep', tasks:['Do 2 DELF B2 reading comprehension exercises','Time yourself (1h)','Analyze mistakes, review vocab','Note question types: true/false/not given, matching, short answer','Vocabulary: add 20 new words from exercises']},
+  {week:8, level:'B2', focus:'DELF B2 writing prep', tasks:['Write a lettre argumentative (400 words)','Write a synthèse de documents (250 words)','Time yourself (2h30 total)','Self-correct against DELF grid','Focus on structure, connectors, register']},
+  {week:8, level:'B2', focus:'DELF B2 listening prep', tasks:['Do 2 DELF B2 listening exercises','Types: interviews, reports, discussions','Take notes while listening','Practice: short answers, multiple choice, fill-in','Vocabulary: 15 listening-specific phrases']},
+  {week:8, level:'B2', focus:'DELF B2 speaking prep', tasks:['Practice: exposé suivi d\'un débat (10 min + 15 min)','Topic: draw a random B2 topic, prepare in 30 min, speak','Record yourself, self-evaluate','Focus on: structure, fluency, argumentation, interaction','Vocabulary: 15 speaking fillers']},
+  {week:8, level:'B2', focus:'Full mock exam', tasks:['Do a complete DELF B2 mock exam (all 4 parts)','Strict timing','Self-grade honestly','Identify 3 weakest areas','Plan targeted review for those areas']},
+  {week:8, level:'B2', focus:'Weak areas + authentic content', tasks:['Targeted review of 3 weakest areas from mock','Read 2 authentic B2 articles','Watch 1h of French media','Write a 500-word reflection on what you watched','Add 20 new words to deck']},
+  {week:8, level:'B2', focus:'Week 8 review', tasks:['Full vocab review (all 500+ words)','Re-read all 12 stories','Write a final 800-word essay on any B2 topic','Speak for 20 min on a B2 topic','Self-evaluate: are you at B2?']},
+
+  // Days 57-60: Final push
+  {week:9, level:'B2', focus:'Final review: grammar', tasks:['Review all 24 grammar topics','Re-do 5 exercises you got wrong','Write down your 10 most common mistakes','Make a personal "cheat sheet" of tricky points','Verb drill: all 30 verbs, all tenses']},
+  {week:9, level:'B2', focus:'Final review: vocab', tasks:['Flashcards: all decks, hard cards only','Write 50 sentences using the 50 hardest words','Group words by theme, make mind maps','Learn 10 idiomatic expressions','Review all stories for unknown words']},
+  {week:9, level:'B2', focus:'Final review: skills', tasks:['Read 1 authentic B2 article aloud','Listen to 1h French media, take notes','Write a 500-word essay (timed, 1h)','Speak for 15 min on a B2 topic (record)','Self-evaluate against DELF B2 grid']},
+  {week:9, level:'B2', focus:'Day 60: celebration & next steps', tasks:['Final self-assessment: where are you really?','Plan next steps: DELF exam? immersion? conversation partner?','Write a letter to your future self in French','Celebrate: you\'ve gone from A1 to B2 in 60 days! 🎉🇫🇷','Continue: maintain with daily French input']}
+];
+
+// Expand to 60 days (curriculum has 57 entries; we'll duplicate some review days to hit 60)
+const DAILY_PLAN = [];
+for (let i = 0; i < 60; i++){
+  const src = CURRICULUM[Math.min(i, CURRICULUM.length-1)];
+  DAILY_PLAN.push({
+    day: i+1,
+    week: src.week,
+    level: src.level,
+    focus: src.focus,
+    tasks: src.tasks
+  });
+}
+
+/* ============================================================
+   APP STATE & PERSISTENCE
+   ============================================================ */
+
+const STORAGE_KEY = 'francais_app_v1';
+
+const defaultState = {
+  completedDays: {},     // {dayNum: true}
+  readStories: {},       // {storyId: true}
+  vocabProgress: {},     // {fr_word: {ease:2.5, interval:0, due:0, reps:0}}
+  verbDrill: {score:0, total:0},
+  verbsViewed: {},       // {verb: true}
+  streak: {current:0, lastDate:null},
+  activityLog: {},       // {YYYY-MM-DD: count}
+  currentDay: 1
+};
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return structuredClone(defaultState);
+    const parsed = JSON.parse(raw);
+    return {...structuredClone(defaultState), ...parsed};
+  }catch(e){
+    return structuredClone(defaultState);
+  }
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){}
+}
+
+function logActivity(){
+  const today = new Date().toISOString().slice(0,10);
+  state.activityLog[today] = (state.activityLog[today] || 0) + 1;
+  // streak
+  const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+  if (state.streak.lastDate === today){
+    // same day, no change
+  } else if (state.streak.lastDate === yesterday){
+    state.streak.current += 1;
+    state.streak.lastDate = today;
+  } else {
+    state.streak.current = 1;
+    state.streak.lastDate = today;
+  }
+  saveState();
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+const sections = ['daily','stories','verbs','vocab','grammar','progress'];
+
+function switchSection(id){
+  sections.forEach(s=>{
+    document.getElementById('sec-'+s).classList.toggle('active', s===id);
+  });
+  document.querySelectorAll('#nav button').forEach(b=>{
+    b.classList.toggle('active', b.dataset.section===id);
+  });
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+  window.scrollTo(0,0);
+  logActivity();
+}
+
+document.getElementById('nav').addEventListener('click', e=>{
+  const btn = e.target.closest('button[data-section]');
+  if (btn) switchSection(btn.dataset.section);
+});
+
+document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('overlay').classList.add('show');
+});
+document.getElementById('overlay').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+});
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{
+  if (confirm('Reset all progress? This cannot be undone.')){
+    state = structuredClone(defaultState);
+    saveState();
+    renderAll();
+    toast('Progress reset', 'red');
+  }
+});
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+
+let toastTimer;
+function toast(msg, color){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (color ? ' '+color : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+
+/* ============================================================
+   DAILY PLAN
+   ============================================================ */
+
+function renderDailyPlan(){
+  const weekSel = document.getElementById('weekFilter');
+  const levelSel = document.getElementById('levelFilter');
+  const hideDone = document.getElementById('hideDone').checked;
+  const weekFilter = weekSel.value;
+  const levelFilter = levelSel.value;
+
+  // populate week filter
+  if (weekSel.options.length === 1){
+    for (let w=1; w<=9; w++){
+      const opt = document.createElement('option');
+      opt.value = w; opt.textContent = 'Week '+w;
+      weekSel.appendChild(opt);
+    }
+  }
+
+  const list = document.getElementById('dayList');
+  list.innerHTML = '';
+
+  let shown = 0;
+  DAILY_PLAN.forEach(d=>{
+    if (weekFilter !== 'all' && d.week !== parseInt(weekFilter)) return;
+    if (levelFilter !== 'all' && d.level !== levelFilter) return;
+    if (hideDone && state.completedDays[d.day]) return;
+    shown++;
+    const done = !!state.completedDays[d.day];
+    const card = document.createElement('div');
+    card.className = 'day-card' + (done ? ' done' : '');
+    card.innerHTML = `
+      <div class="day-num">${d.day}</div>
+      <div class="day-body">
+        <div class="row between">
+          <div class="day-title">${escapeHtml(d.focus)}</div>
+          <span class="chip ${d.level.toLowerCase()}">${d.level}</span>
+        </div>
+        <div class="day-meta">Week ${d.week}</div>
+        <ul class="day-tasks">
+          ${d.tasks.map(t=>`<li>${escapeHtml(t)}</li>`).join('')}
+        </ul>
+        <div class="mt">
+          <button class="btn sm ${done?'neutral':'green'}" data-toggle-day="${d.day}">
+            ${done ? '↺ Mark incomplete' : '✓ Mark complete'}
+          </button>
+        </div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+
+  if (shown === 0){
+    list.innerHTML = '<div class="empty">No days match the filters.</div>';
+  }
+
+  // progress
+  const done = Object.keys(state.completedDays).length;
+  document.getElementById('planProgressLabel').textContent = `${done} / 60 days`;
+  document.getElementById('planProgressBar').style.width = (done/60*100)+'%';
+}
+
+document.getElementById('dayList').addEventListener('click', e=>{
+  const btn = e.target.closest('[data-toggle-day]');
+  if (!btn) return;
+  const day = parseInt(btn.dataset.toggleDay);
+  if (state.completedDays[day]){
+    delete state.completedDays[day];
+  } else {
+    state.completedDays[day] = true;
+    logActivity();
+    toast('Day '+day+' completed! 🎉', 'green');
+  }
+  saveState();
+  renderDailyPlan();
+  renderProgress();
+});
+
+['weekFilter','levelFilter','hideDone'].forEach(id=>{
+  document.getElementById(id).addEventListener('input', renderDailyPlan);
+  document.getElementById(id).addEventListener('change', renderDailyPlan);
+});
+
+/* ============================================================
+   STORIES
+   ============================================================ */
+
+let currentStoryId = null;
+
+function renderStoryList(){
+  const filter = document.getElementById('storyLevelFilter').value;
+  const list = document.getElementById('storyList');
+  list.innerHTML = '';
+  STORIES.filter(s => filter==='all' || s.level===filter).forEach(s=>{
+    const read = !!state.readStories[s.id];
+    const item = document.createElement('div');
+    item.className = 'story-item';
+    item.innerHTML = `
+      <div>
+        <div class="story-title">${read?'✓ ':''}${escapeHtml(s.title)}</div>
+        <div class="story-sub">${escapeHtml(s.subtitle)}</div>
+      </div>
+      <span class="chip ${s.level.toLowerCase()}">${s.level}</span>
+    `;
+    item.addEventListener('click', ()=>openStory(s.id));
+    list.appendChild(item);
+  });
+}
+
+document.getElementById('storyLevelFilter').addEventListener('change', renderStoryList);
+
+function openStory(id){
+  const s = STORIES.find(x=>x.id===id);
+  if (!s) return;
+  currentStoryId = id;
+  document.getElementById('storyListView').style.display = 'none';
+  document.getElementById('storyReaderView').classList.add('open');
+  document.getElementById('storyHeader').innerHTML = `
+    <div style="font-weight:600;font-size:17px">${escapeHtml(s.title)}</div>
+    <div class="small muted">${escapeHtml(s.subtitle)} · <span class="chip ${s.level.toLowerCase()}">${s.level}</span></div>
+  `;
+  // tokenize text into clickable words
+  const textEl = document.getElementById('storyText');
+  textEl.innerHTML = '';
+  const paragraphs = s.text.split(/\n\n+/);
+  paragraphs.forEach((p,pi)=>{
+    const pEl = document.createElement('p');
+    pEl.style.margin = '0 0 14px';
+    // split by words but keep punctuation attached
+    const tokens = p.split(/(\s+)/);
+    tokens.forEach(tok=>{
+      if (/^\s+$/.test(tok)){
+        pEl.appendChild(document.createTextNode(tok));
+        return;
+      }
+      const wordMatch = tok.match(/^([«"']?)([A-Za-zÀ-ÿ'-]+)([^A-Za-zÀ-ÿ'-]*)$/);
+      if (wordMatch){
+        const [,pre,word,post] = wordMatch;
+        const span = document.createElement('span');
+        span.className = 'w';
+        span.dataset.word = word.toLowerCase();
+        span.textContent = tok;
+        pEl.appendChild(span);
+      } else {
+        pEl.appendChild(document.createTextNode(tok));
+      }
+    });
+    textEl.appendChild(pEl);
+  });
+
+  // questions
+  const qEl = document.getElementById('storyQuestions');
+  qEl.innerHTML = '<h3>Comprehension</h3>';
+  s.questions.forEach((q,qi)=>{
+    const qd = document.createElement('div');
+    qd.className = 'q';
+    qd.innerHTML = `<div class="q-text">${qi+1}. ${escapeHtml(q.q)}</div>`;
+    q.opts.forEach((opt,oi)=>{
+      const b = document.createElement('button');
+      b.className = 'q-opt';
+      b.textContent = opt;
+      b.addEventListener('click', ()=>{
+        qd.querySelectorAll('.q-opt').forEach(x=>x.disabled=true);
+        if (oi === q.correct){
+          b.classList.add('correct');
+          toast('Correct! ✓', 'green');
+        } else {
+          b.classList.add('wrong');
+          qd.querySelectorAll('.q-opt')[q.correct].classList.add('correct');
+          toast('Not quite', 'red');
+        }
+      });
+      qd.appendChild(b);
+    });
+    qEl.appendChild(qd);
+  });
+
+  logActivity();
+}
+
+document.getElementById('backToStories').addEventListener('click', ()=>{
+  document.getElementById('storyListView').style.display = 'block';
+  document.getElementById('storyReaderView').classList.remove('open');
+  currentStoryId = null;
+  renderStoryList();
+});
+
+document.getElementById('markStoryRead').addEventListener('click', ()=>{
+  if (!currentStoryId) return;
+  state.readStories[currentStoryId] = true;
+  logActivity();
+  saveState();
+  toast('Story marked as read ✓', 'green');
+  renderProgress();
+});
+document.getElementById('resetStory').addEventListener('click', ()=>{
+  if (!currentStoryId) return;
+  delete state.readStories[currentStoryId];
+  saveState();
+  toast('Story reset');
+  renderProgress();
+});
+
+// Word lookup
+const lookupEl = document.getElementById('lookup');
+document.getElementById('storyText').addEventListener('click', e=>{
+  const span = e.target.closest('.w');
+  if (!span) return;
+  const word = span.dataset.word;
+  // remove accents for search
+  const normalized = word.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  // strip reflexive 'se ' and leading 's'/'l'/'d'/'qu'/'n'/'c'/'j'
+  let search = word.replace(/^s'/,'').replace(/^l'/,'').replace(/^d'/,'').replace(/^j'/,'').replace(/^n'/,'').replace(/^c'/,'').replace(/^qu'/,'').replace(/'/,'');
+  // find in vocab
+  let match = VOCAB.find(v => v.fr.toLowerCase() === search || v.fr.toLowerCase().replace(/'/g,'\'') === search);
+  if (!match){
+    match = VOCAB.find(v => v.fr.toLowerCase().startsWith(search) && search.length > 3);
+  }
+  if (!match){
+    match = VOCAB.find(v => v.fr.toLowerCase().replace(/s$/,'') === search.replace(/s$/,'') && search.length > 3);
+  }
+
+  const rect = span.getBoundingClientRect();
+  if (match){
+    lookupEl.innerHTML = `<b>${escapeHtml(match.fr)}</b> — ${escapeHtml(match.en)}${match.ex?`<br><i style="opacity:.8">${escapeHtml(match.ex)}</i>`:''}`;
+  } else {
+    lookupEl.innerHTML = `<b>${escapeHtml(word)}</b> — <i>not in dictionary</i>`;
+  }
+  lookupEl.style.left = Math.min(rect.left, window.innerWidth-280) + 'px';
+  lookupEl.style.top = (rect.bottom + 6) + 'px';
+  lookupEl.classList.add('show');
+  setTimeout(()=>lookupEl.classList.remove('show'), 2500);
+});
+
+document.addEventListener('click', e=>{
+  if (!e.target.closest('.w')) lookupEl.classList.remove('show');
+});
+
+/* ============================================================
+   VERBS
+   ============================================================ */
+
+let currentVerb = 'être';
+let currentTense = 'present';
+
+function renderVerbPicker(){
+  const picker = document.getElementById('verbPicker');
+  picker.innerHTML = '';
+  Object.keys(VERBS).forEach(v=>{
+    const b = document.createElement('button');
+    b.className = 'verb-pill' + (v===currentVerb?' active':'');
+    b.textContent = v;
+    b.addEventListener('click', ()=>{
+      currentVerb = v;
+      state.verbsViewed[v] = true;
+      saveState();
+      renderVerbPicker();
+      renderConjTable();
+      renderProgress();
+    });
+    picker.appendChild(b);
+  });
+}
+
+function renderConjTable(){
+  const v = VERBS[currentVerb];
+  document.getElementById('verbTitle').textContent = currentVerb;
+  document.getElementById('verbMeaning').textContent = v.meaning;
+  document.getElementById('verbGroup').textContent = v.group;
+
+  const tabs = document.getElementById('tenseTabs');
+  tabs.innerHTML = '';
+  TENSES.forEach(t=>{
+    const b = document.createElement('button');
+    b.className = 'tense-tab' + (t.id===currentTense?' active':'');
+    b.textContent = t.name;
+    b.addEventListener('click', ()=>{
+      currentTense = t.id;
+      renderConjTable();
+    });
+    tabs.appendChild(b);
+  });
+
+  const wrap = document.getElementById('conjTableWrap');
+  const forms = v[currentTense];
+  wrap.innerHTML = `
+    <table class="conj-table">
+      <thead><tr><th>Pronoun</th><th>${currentVerb}</th></tr></thead>
+      <tbody>
+        ${PRONS.map((p,i)=>`
+          <tr>
+            <td class="pron">${p}</td>
+            <td class="form">${currentTense==='passe_compose' || currentTense==='subjonctif' ?
+              (currentTense==='subjonctif' ? 'que '+p+' '+forms[i] : p+' '+forms[i]) :
+              forms[i]}</td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// Verb tabs
+document.querySelectorAll('[data-vtab]').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('[data-vtab]').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    const target = t.dataset.vtab;
+    document.getElementById('vtab-tables').classList.toggle('hidden', target!=='tables');
+    document.getElementById('vtab-drill').classList.toggle('hidden', target!=='drill');
+    if (target==='drill') newDrillQuestion();
+  });
+});
+
+/* ---------- VERB DRILL ---------- */
+let drillQ = null;
+let drillScore = 0, drillTotal = 0;
+
+function newDrillQuestion(){
+  const verbs = Object.keys(VERBS);
+  const verb = verbs[Math.floor(Math.random()*verbs.length)];
+  const tense = TENSES[Math.floor(Math.random()*TENSES.length)];
+  const pronIdx = Math.floor(Math.random()*6);
+  const answer = VERBS[verb][tense.id][pronIdx];
+  drillQ = {verb, tense:tense.id, tenseName:tense.name, pron:PRONS[pronIdx], answer};
+  let prompt = `${PRONS_DISPLAY[pronIdx]} ${verb}`;
+  if (tense.id==='subjonctif') prompt = `que ${PRONS_DISPLAY[pronIdx]} ${verb}`;
+  document.getElementById('drillPrompt').innerHTML = `
+    <span class="chip blue">${tense.name}</span>
+    <div style="margin-top:8px">${prompt} = <span style="color:var(--muted)">?</span></div>
+  `;
+  document.getElementById('drillInput').value = '';
+  document.getElementById('drillInput').focus();
+  document.getElementById('drillFeedback').innerHTML = '';
+}
+
+function checkDrill(){
+  if (!drillQ) return;
+  const input = document.getElementById('drillInput').value.trim().toLowerCase();
+  const correct = drillQ.answer.toLowerCase();
+  drillTotal++;
+  const fb = document.getElementById('drillFeedback');
+  if (input === correct){
+    drillScore++;
+    fb.innerHTML = `<span style="color:var(--green);font-weight:600">✓ Correct!</span> <span class="muted">(${drillQ.answer})</span>`;
+    toast('Correct! ✓', 'green');
+  } else {
+    fb.innerHTML = `<span style="color:var(--red);font-weight:600">✗ Not quite.</span> Correct: <b>${drillQ.answer}</b>`;
+    toast('Answer: '+drillQ.answer, 'red');
+  }
+  state.verbDrill = {score:drillScore, total:drillTotal};
+  saveState();
+  document.getElementById('drillScore').textContent = drillScore;
+  document.getElementById('drillTotal').textContent = drillTotal;
+  renderProgress();
+  setTimeout(newDrillQuestion, 1400);
+}
+
+document.getElementById('drillCheck').addEventListener('click', checkDrill);
+document.getElementById('drillInput').addEventListener('keydown', e=>{
+  if (e.key==='Enter') checkDrill();
+});
+document.getElementById('drillSkip').addEventListener('click', ()=>{
+  if (drillQ){
+    document.getElementById('drillFeedback').innerHTML = `Skipped. Answer: <b>${drillQ.answer}</b>`;
+    setTimeout(newDrillQuestion, 1200);
+  }
+});
+document.getElementById('drillReset').addEventListener('click', ()=>{
+  drillScore = 0; drillTotal = 0;
+  state.verbDrill = {score:0, total:0};
+  saveState();
+  document.getElementById('drillScore').textContent = 0;
+  document.getElementById('drillTotal').textContent = 0;
+  renderProgress();
+  newDrillQuestion();
+});
+
+/* ============================================================
+   VOCAB — flashcards with spaced repetition
+   ============================================================ */
+
+let vocabDeck = [];
+let vocabIdx = 0;
+let vocabFlipped = false;
+
+function getVocabProgress(fr){
+  if (!state.vocabProgress[fr]){
+    state.vocabProgress[fr] = {ease:2.5, interval:0, due:0, reps:0};
+  }
+  return state.vocabProgress[fr];
+}
+
+function buildDeck(){
+  const theme = document.getElementById('themeFilter').value;
+  const level = document.getElementById('vocabLevelFilter').value;
+  const onlyHard = document.getElementById('onlyHard').checked;
+  const now = Date.now();
+
+  let pool = VOCAB.filter(v=>{
+    if (theme !== 'all' && v.theme !== theme) return false;
+    if (level !== 'all' && v.level !== level) return false;
+    return true;
+  });
+
+  if (onlyHard){
+    pool = pool.filter(v=>{
+      const p = getVocabProgress(v.fr);
+      return p.ease < 2.3 || p.reps < 2;
+    });
+  }
+
+  // SM-2 lite: prioritize due cards
+  pool.sort((a,b)=>{
+    const pa = getVocabProgress(a.fr);
+    const pb = getVocabProgress(b.fr);
+    const dueA = pa.due <= now ? 0 : 1;
+    const dueB = pb.due <= now ? 0 : 1;
+    if (dueA !== dueB) return dueA - dueB;
+    return pa.ease - pb.ease;
+  });
+
+  vocabDeck = pool;
+  vocabIdx = 0;
+  vocabFlipped = false;
+  renderCard();
+  renderDeckStats();
+}
+
+function renderCard(){
+  const card = document.getElementById('flashcard');
+  const fr = document.getElementById('cardFr');
+  const phon = document.getElementById('cardPhon');
+  const en = document.getElementById('cardEn');
+  const ex = document.getElementById('cardEx');
+  const exEn = document.getElementById('cardExEn');
+  const hint = document.getElementById('cardHint');
+  const actions = document.getElementById('flashActions');
+  const counter = document.getElementById('cardCounter');
+
+  if (vocabDeck.length === 0){
+    fr.textContent = '—';
+    phon.textContent = '';
+    en.textContent = 'No cards match the filters.';
+    ex.textContent = '';
+    exEn.textContent = '';
+    hint.textContent = 'Try different filters';
+    actions.style.display = 'none';
+    counter.textContent = '0 / 0';
+    return;
+  }
+
+  const v = vocabDeck[vocabIdx];
+  fr.textContent = v.fr;
+  phon.textContent = v.phon || '';
+  if (vocabFlipped){
+    en.textContent = v.en;
+    en.classList.remove('hidden');
+    if (v.ex){ ex.textContent = v.ex; ex.classList.remove('hidden'); } else ex.classList.add('hidden');
+    if (v.exEn){ exEn.textContent = v.exEn; exEn.classList.remove('hidden'); } else exEn.classList.add('hidden');
+    hint.textContent = '';
+    actions.style.display = 'flex';
+  } else {
+    en.textContent = '';
+    en.classList.add('hidden');
+    ex.classList.add('hidden');
+    exEn.classList.add('hidden');
+    hint.textContent = 'Click to reveal';
+    actions.style.display = 'none';
+  }
+  counter.textContent = `${vocabIdx+1} / ${vocabDeck.length}`;
+}
+
+function renderDeckStats(){
+  const stats = document.getElementById('deckStats');
+  const total = VOCAB.length;
+  const learned = Object.values(state.vocabProgress).filter(p=>p.reps>=2 && p.ease>=2.3).length;
+  const learning = Object.values(state.vocabProgress).filter(p=>p.reps>0 && !(p.reps>=2 && p.ease>=2.3)).length;
+  const newCount = total - Object.keys(state.vocabProgress).length;
+  stats.innerHTML = `
+    <div class="deck-stat"><b>${total}</b>Total words</div>
+    <div class="deck-stat"><b style="color:var(--green)">${learned}</b>Learned</div>
+    <div class="deck-stat"><b style="color:var(--amber)">${learning}</b>Learning</div>
+    <div class="deck-stat"><b style="color:var(--muted)">${newCount}</b>New</div>
+  `;
+}
+
+document.getElementById('flashcard').addEventListener('click', ()=>{
+  if (vocabDeck.length === 0) return;
+  if (!vocabFlipped){
+    vocabFlipped = true;
+    renderCard();
+  }
+});
+
+document.getElementById('flashActions').addEventListener('click', e=>{
+  const btn = e.target.closest('[data-grade]');
+  if (!btn || vocabDeck.length===0) return;
+  const grade = parseInt(btn.dataset.grade);
+  const v = vocabDeck[vocabIdx];
+  const p = getVocabProgress(v.fr);
+  // SM-2 lite
+  if (grade < 3){
+    p.ease = Math.max(1.3, p.ease - 0.2);
+    p.interval = 1;
+  } else if (grade === 3){
+    p.interval = Math.max(1, p.interval * p.ease);
+  } else {
+    p.ease = Math.min(3.0, p.ease + 0.1);
+    p.interval = p.interval === 0 ? 1 : p.interval * p.ease;
+  }
+  p.reps += 1;
+  p.due = Date.now() + p.interval * 86400000;
+  saveState();
+  logActivity();
+  vocabFlipped = false;
+  vocabIdx = (vocabIdx + 1) % vocabDeck.length;
+  renderCard();
+  renderDeckStats();
+  renderProgress();
+});
+
+document.getElementById('prevCard').addEventListener('click', ()=>{
+  if (vocabDeck.length===0) return;
+  vocabIdx = (vocabIdx - 1 + vocabDeck.length) % vocabDeck.length;
+  vocabFlipped = false;
+  renderCard();
+});
+document.getElementById('nextCard').addEventListener('click', ()=>{
+  if (vocabDeck.length===0) return;
+  vocabIdx = (vocabIdx + 1) % vocabDeck.length;
+  vocabFlipped = false;
+  renderCard();
+});
+document.getElementById('shuffleDeck').addEventListener('click', ()=>{
+  vocabDeck.sort(()=>Math.random()-0.5);
+  vocabIdx = 0;
+  vocabFlipped = false;
+  renderCard();
+  toast('Deck shuffled');
+});
+
+// populate theme filter
+function populateThemeFilter(){
+  const sel = document.getElementById('themeFilter');
+  const themes = [...new Set(VOCAB.map(v=>v.theme))].sort();
+  sel.innerHTML = '<option value="all">All themes</option>';
+  themes.forEach(t=>{
+    const opt = document.createElement('option');
+    opt.value = t; opt.textContent = t;
+    sel.appendChild(opt);
+  });
+}
+
+['themeFilter','vocabLevelFilter','onlyHard'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', buildDeck);
+  document.getElementById(id).addEventListener('input', buildDeck);
+});
+
+/* ============================================================
+   GRAMMAR
+   ============================================================ */
+
+function renderGrammar(){
+  const filter = document.getElementById('grammarLevelFilter').value;
+  const list = document.getElementById('grammarList');
+  list.innerHTML = '';
+  GRAMMAR.filter(g => filter==='all' || g.level===filter).forEach(g=>{
+    const topic = document.createElement('div');
+    topic.className = 'grammar-topic';
+    topic.innerHTML = `
+      <div class="gt-head">
+        <div class="gt-title">${escapeHtml(g.title)}</div>
+        <div class="row">
+          <span class="chip ${g.level.toLowerCase()}">${g.level}</span>
+          <span style="color:var(--muted);font-size:18px">▾</span>
+        </div>
+      </div>
+      <div class="gt-body">${g.body}</div>
+    `;
+    topic.addEventListener('click', e=>{
+      if (e.target.closest('a,button,input')) return;
+      topic.classList.toggle('open');
+    });
+    list.appendChild(topic);
+  });
+}
+
+document.getElementById('grammarLevelFilter').addEventListener('change', renderGrammar);
+
+/* ============================================================
+   PROGRESS
+   ============================================================ */
+
+function renderProgress(){
+  const done = Object.keys(state.completedDays).length;
+  const storiesRead = Object.keys(state.readStories).length;
+  const wordsLearned = Object.values(state.vocabProgress).filter(p=>p.reps>=2 && p.ease>=2.3).length;
+  const verbsViewed = Object.keys(state.verbsViewed).length;
+  const {score, total} = state.verbDrill;
+
+  document.getElementById('pDays').textContent = done;
+  document.getElementById('pStories').textContent = storiesRead;
+  document.getElementById('pStoriesTotal').textContent = STORIES.length;
+  document.getElementById('pWords').textContent = wordsLearned;
+  document.getElementById('pWordsTotal').textContent = VOCAB.length;
+  document.getElementById('pWordsBar').style.width = (wordsLearned/VOCAB.length*100)+'%';
+  document.getElementById('pVerbs').textContent = verbsViewed;
+  document.getElementById('pAccuracy').textContent = total>0 ? Math.round(score/total*100)+'%' : '—';
+  document.getElementById('pAccuracySub').textContent = total>0 ? `${score} / ${total} correct` : 'no attempts yet';
+
+  // streak
+  document.getElementById('streakNum').textContent = state.streak.current;
+  document.getElementById('streakTxt').textContent = state.streak.current>0 ?
+    `Keep it up! You've studied ${state.streak.current} day${state.streak.current>1?'s':''} in a row.` :
+    'Start studying to begin your streak!';
+
+  // estimated level
+  let levelScore = 0;
+  levelScore += done * 1.0;            // 0-60
+  levelScore += storiesRead * 2.0;     // 0-24
+  levelScore += wordsLearned * 0.15;   // 0-75
+  levelScore += verbsViewed * 0.5;     // 0-15
+  // total possible ~174
+  let est = 'A1', pct = 0;
+  if (levelScore >= 120){ est = 'B2'; pct = Math.min(100, 85 + (levelScore-120)/2); }
+  else if (levelScore >= 80){ est = 'B1'; pct = 60 + (levelScore-80)/1.33; }
+  else if (levelScore >= 40){ est = 'A2'; pct = 30 + (levelScore-40)/1.33; }
+  else { est = 'A1'; pct = levelScore/40*30; }
+  document.getElementById('estLevel').textContent = est;
+  document.getElementById('levelBar').style.width = Math.min(100,pct)+'%';
+  document.getElementById('levelSub').textContent =
+    est==='B2' ? 'Excellent! You\'re approaching B2 mastery.' :
+    est==='B1' ? 'Solid intermediate. Keep pushing toward B2.' :
+    est==='A2' ? 'Good progress. Upper-beginner territory.' :
+    'Foundations in progress. Every day counts.';
+
+  // heatmap last 14 days
+  const heat = document.getElementById('heatmap');
+  heat.innerHTML = '';
+  for (let i=13; i>=0; i--){
+    const d = new Date(Date.now() - i*86400000);
+    const key = d.toISOString().slice(0,10);
+    const count = state.activityLog[key] || 0;
+    const cell = document.createElement('div');
+    const intensity = Math.min(1, count/10);
+    cell.style.cssText = `
+      width:32px;height:32px;border-radius:6px;
+      background:rgba(37,99,235,${0.08 + intensity*0.85});
+      border:1px solid var(--line);
+      display:grid;place-items:center;
+      font-size:10px;color:${intensity>0.4?'white':'var(--muted)'};
+      font-weight:600;
+    `;
+    cell.title = `${key}: ${count} activities`;
+    cell.textContent = d.getDate();
+    heat.appendChild(cell);
+  }
+}
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+
+function renderAll(){
+  renderDailyPlan();
+  renderStoryList();
+  renderVerbPicker();
+  renderConjTable();
+  populateThemeFilter();
+  buildDeck();
+  renderGrammar();
+  drillScore = state.verbDrill.score;
+  drillTotal = state.verbDrill.total;
+  document.getElementById('drillScore').textContent = drillScore;
+  document.getElementById('drillTotal').textContent = drillTotal;
+  renderProgress();
+  // today label
+  const opts = {weekday:'long', month:'long', day:'numeric'};
+  document.getElementById('todayLabel').textContent = new Date().toLocaleDateString('en-US', opts);
+}
+
+renderAll();
+
+// Welcome toast on first visit
+if (!localStorage.getItem(STORAGE_KEY+'_welcomed')){
+  setTimeout(()=>toast('Welcome! Start with Day 1 of the plan.', 'green'), 600);
+  localStorage.setItem(STORAGE_KEY+'_welcomed','1');
+}
+</script>
+</body>
+</html>
